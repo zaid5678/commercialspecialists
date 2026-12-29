@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #0a0a0b;
+  --bg-graphite: #121214;
+  --bg-gunmetal: #18181b;
+  --accent-electric: #39ff14;
+  --accent-electric-bright: #65ff00;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0a0a0b;
+    color: #ffffff;
+  }
+
+  body {
+    background-color: #0a0a0b;
+    color: #f4f4f5;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Montserrat", "Inter", system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: rgba(57, 255, 20, 0.25);
+    color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .engineering-grid {
+    background-image: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px
+      );
+    background-size: 48px 48px;
+  }
+
+  .electric-radial-glow {
+    background: radial-gradient(
+      650px circle at 75% 20%,
+      rgba(57, 255, 20, 0.09),
+      transparent 65%
+    );
+  }
+
+  .card-surface {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 24, 27, 0.92) 0%,
+      rgba(18, 18, 20, 0.98) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .card-surface-hover {
+    transition: border-color 220ms ease, transform 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .card-surface-hover:hover {
+    border-color: rgba(57, 255, 20, 0.45);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9),
+      0 0 28px -10px rgba(57, 255, 20, 0.2);
+  }
+
+  .logo-blend {
+    mix-blend-mode: lighten;
+  }
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+  border: 2px solid #0a0a0b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-pulse-electric,
+  .animate-beacon-ping,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
