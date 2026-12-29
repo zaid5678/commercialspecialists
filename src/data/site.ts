@@ -2,9 +2,9 @@ export const SITE = {
   name: "Commercial Fan Specialists",
   shortName: "Commercial Fan Specialists",
   tagline: "Repairs • Replacements • Installations",
-  phoneDisplay: "07517 758507",
+  phoneDisplay: "07517758507",
   phoneHref: "tel:07517758507",
-  phoneInternational: "+44 7517 758507",
+  phoneInternational: "+447517758507",
   email: "dispatch@commercialfanspecialists.co.uk",
   coverage: "England & Wales",
   hours: "24 Hours / 7 Days — Emergency & Planned Works",
@@ -412,7 +412,7 @@ export const HOME_FAQS: FaqItem[] = [
     question:
       "How quickly can an engineer attend a 24-hour emergency extractor fan breakdown?",
     answer:
-      "Our 24/7 emergency dispatch desk operates around the clock across England & Wales. When you call 07517 758507, we triage the fault immediately over the phone and dispatch the nearest mobile commercial extraction engineer carrying common motors, capacitors, bearings, belts, and speed controllers to get your kitchen back in service as fast as possible.",
+      "Our 24/7 emergency dispatch desk operates around the clock across England & Wales. When you call 07517758507, we triage the fault immediately over the phone and dispatch the nearest mobile commercial extraction engineer carrying common motors, capacitors, bearings, belts, and speed controllers to get your kitchen back in service as fast as possible.",
   },
   {
     question:

@@ -16,7 +16,7 @@ import { SITE } from "@/data/site";
 export const metadata: Metadata = {
   title: "24-Hour Emergency Commercial Extractor Fan Repair",
   description:
-    "Urgent 24/7 commercial kitchen extractor fan breakdown repair across England & Wales. Motor failure, electrical faults, tripping circuits, excessive noise & gas interlock lockouts. Call 07517 758507.",
+    "Urgent 24/7 commercial kitchen extractor fan breakdown repair across England & Wales. Motor failure, electrical faults, tripping circuits, excessive noise & gas interlock lockouts. Call 07517758507.",
 };
 
 const EMERGENCY_FAULTS = [
@@ -55,7 +55,7 @@ const EMERGENCY_FAULTS = [
 const DISPATCH_STEPS = [
   {
     step: "01",
-    title: "Call 07517 758507 (24/7)",
+    title: "Call 07517758507 (24/7)",
     body: "Speak directly with our extraction dispatch desk. We assess your fan type, phase supply, and symptom immediately.",
   },
   {

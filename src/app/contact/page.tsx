@@ -7,7 +7,7 @@ import { SERVICE_REGIONS, SITE } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact & 24/7 Emergency Dispatch",
   description:
-    "Contact Commercial Fan Specialists for 24-hour emergency extractor fan repair, TR19® cleaning, or a free commercial quote across England & Wales. Call 07517 758507.",
+    "Contact Commercial Fan Specialists for 24-hour emergency extractor fan repair, TR19® cleaning, or a free commercial quote across England & Wales. Call 07517758507.",
 };
 
 export default function ContactPage() {
