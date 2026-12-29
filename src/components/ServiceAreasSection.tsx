@@ -16,27 +16,27 @@ export function ServiceAreasSection() {
   return (
     <section
       id="service-areas"
-      className="relative overflow-hidden border-b border-white/10 bg-obsidian py-16 sm:py-24 engineering-grid"
+      className="relative overflow-hidden border-b border-slate-200 bg-surface light-grid py-16 sm:py-24"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-electric/30 bg-electric/10 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-electric">
+          <div className="inline-flex items-center gap-2 rounded-full bg-brandBlue-soft border border-brandBlue/25 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-brandBlue">
             <MapPin className="h-3.5 w-3.5" />
             Nationwide Regional Dispatch
           </div>
-          <h2 className="mt-4 font-display text-3xl sm:text-4xl font-black tracking-tight text-white">
+          <h2 className="mt-4 font-display text-3xl sm:text-4xl font-black tracking-tight text-navy">
             Serving Commercial Kitchens Across England &amp; Wales
           </h2>
-          <p className="mt-3 text-base text-zinc-400 leading-relaxed">
+          <p className="mt-3 text-base text-slate-600 leading-relaxed">
             Our strategically positioned mobile extraction engineers operate
             across every major UK hospitality region — ready for 24-hour
-            emergency breakdowns, scheduled TR19® fan cleans, and full unit
-            replacements.
+            emergency breakdowns, scheduled TR19® fan cleans, and replacement
+            installations.
           </p>
         </div>
 
-        {/* Regional Tags Row (All 8 Required Regions) */}
+        {/* Regional Selector Pills (All 8 Required Regions) */}
         <div className="mt-8 flex flex-wrap gap-2.5">
           {SERVICE_REGIONS.map((region) => {
             const active = region.id === selectedRegion.id;
@@ -47,13 +47,13 @@ export function ServiceAreasSection() {
                 onClick={() => setSelectedId(region.id)}
                 className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-display text-xs sm:text-sm font-bold transition ${
                   active
-                    ? "border-electric bg-electric text-obsidian shadow-electric-sm"
-                    : "border-white/15 bg-graphite text-zinc-200 hover:border-electric/50 hover:text-electric"
+                    ? "border-brandBlue bg-brandBlue text-white shadow-blue-glow"
+                    : "border-slate-300 bg-white text-navy hover:border-brandBlue hover:text-brandBlue"
                 }`}
               >
                 <span
                   className={`h-2 w-2 rounded-full ${
-                    active ? "bg-obsidian" : "bg-electric"
+                    active ? "bg-white" : "bg-brandRed"
                   }`}
                 />
                 {region.name}
@@ -62,22 +62,21 @@ export function ServiceAreasSection() {
           })}
         </div>
 
-        {/* Interactive Map + Active Region Details */}
+        {/* Interactive Midnight Navy Map + Crisp White Region Details */}
         <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-center">
-          {/* Stylised England & Wales Dark Engineering Map */}
+          {/* England & Wales Interactive Coverage Map */}
           <div className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-2xl border border-white/12 bg-graphite p-5 sm:p-6">
+            <div className="relative overflow-hidden rounded-2xl bg-navy p-5 sm:p-6 text-white shadow-card-elevated border border-navy-light">
               <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-slate-300">
                   England &amp; Wales Coverage Grid
                 </span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-electric">
-                  <Radio className="h-3.5 w-3.5" />8 Active Regions
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-brandBlue-light">
+                  <Radio className="h-3.5 w-3.5" />8 Active Hubs
                 </span>
               </div>
 
               <div className="relative mx-auto aspect-[120/112] max-w-[400px]">
-                {/* Clean geometric silhouette of England & Wales */}
                 <svg
                   viewBox="-12 0 124 112"
                   className="h-full w-full"
@@ -85,19 +84,18 @@ export function ServiceAreasSection() {
                   aria-label="Coverage map of England and Wales showing 8 regional engineering hubs"
                 >
                   <defs>
-                    <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="#39FF14" stopOpacity="0.6" />
-                      <stop offset="100%" stopColor="#39FF14" stopOpacity="0" />
+                    <radialGradient id="activeHubGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#D71920" stopOpacity="0.8" />
+                      <stop offset="100%" stopColor="#D71920" stopOpacity="0" />
                     </radialGradient>
                   </defs>
 
-                  {/* Subtle radar rings */}
                   <circle
                     cx="53"
                     cy="60"
                     r="44"
                     fill="none"
-                    stroke="rgba(255,255,255,0.05)"
+                    stroke="rgba(255,255,255,0.08)"
                     strokeDasharray="2 3"
                   />
                   <circle
@@ -105,37 +103,34 @@ export function ServiceAreasSection() {
                     cy="60"
                     r="28"
                     fill="none"
-                    stroke="rgba(57,255,20,0.08)"
+                    stroke="rgba(8,123,238,0.28)"
                     strokeDasharray="2 3"
                   />
 
-                  {/* England & Wales Stylised Coastline Path */}
                   <path
                     d="M49 8 L58 11 L62 18 L64 28 L71 38 L75 46 L82 54 L87 62 L85 71 L79 78 L84 82 L80 88 L68 92 L54 94 L42 96 L28 100 L18 102 L16 97 L25 91 L31 85 L27 80 L21 79 L15 74 L17 65 L24 60 L22 52 L28 48 L35 50 L37 44 L34 36 L38 26 L43 17 Z"
-                    fill="#141418"
-                    stroke="rgba(255,255,255,0.22)"
-                    strokeWidth="0.9"
+                    fill="#0D2954"
+                    stroke="rgba(59,155,255,0.55)"
+                    strokeWidth="1"
                   />
 
-                  {/* Connecting hub lines */}
                   {SERVICE_REGIONS.map((region) => (
                     <line
                       key={`line-${region.id}`}
                       x1="48"
-                      y1="62"
+                      y1="61"
                       x2={region.mapX}
                       y2={region.mapY}
                       stroke={
                         region.id === selectedRegion.id
-                          ? "rgba(57,255,20,0.55)"
-                          : "rgba(57,255,20,0.14)"
+                          ? "rgba(215,25,32,0.8)"
+                          : "rgba(59,155,255,0.25)"
                       }
-                      strokeWidth={region.id === selectedRegion.id ? "0.9" : "0.5"}
+                      strokeWidth={region.id === selectedRegion.id ? "1" : "0.6"}
                       strokeDasharray="1.5 1.5"
                     />
                   ))}
 
-                  {/* Interactive Region Pins */}
                   {SERVICE_REGIONS.map((region) => {
                     const active = region.id === selectedRegion.id;
                     const alignLeft =
@@ -158,17 +153,17 @@ export function ServiceAreasSection() {
                           <circle
                             cx={region.mapX}
                             cy={region.mapY}
-                            r="9"
-                            fill="url(#hubGlow)"
+                            r="9.5"
+                            fill="url(#activeHubGlow)"
                           />
                         )}
                         <circle
                           cx={region.mapX}
                           cy={region.mapY}
-                          r={active ? "3.2" : "2.2"}
-                          fill={active ? "#39FF14" : "#27272A"}
-                          stroke="#39FF14"
-                          strokeWidth={active ? "1" : "0.8"}
+                          r={active ? "3.4" : "2.3"}
+                          fill={active ? "#D71920" : "#087BEE"}
+                          stroke="#FFFFFF"
+                          strokeWidth={active ? "1" : "0.7"}
                         />
                         <text
                           x={alignLeft ? region.mapX - 4.5 : region.mapX + 4.5}
@@ -176,7 +171,7 @@ export function ServiceAreasSection() {
                           textAnchor={alignLeft ? "end" : "start"}
                           fontSize="3.4"
                           fontWeight={active ? "800" : "600"}
-                          fill={active ? "#39FF14" : "#D4D4D8"}
+                          fill={active ? "#FFFFFF" : "#CBD5E1"}
                           fontFamily="Montserrat, sans-serif"
                         >
                           {region.name}
@@ -189,54 +184,68 @@ export function ServiceAreasSection() {
             </div>
           </div>
 
-          {/* Right: Selected Region Engineering Details */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="rounded-2xl border border-white/12 bg-graphite p-6 sm:p-8 shadow-card-dark">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+          {/* Right: Crisp Pure White Selected Region Engineering Dossier */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-card-elevated">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-5">
                 <div>
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-electric">
-                    Selected Coverage Hub
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-brandBlue">
+                    Selected Coverage Zone
                   </span>
-                  <h3 className="mt-1 font-display text-2xl sm:text-3xl font-black text-white">
+                  <h3 className="mt-1 font-display text-2xl sm:text-3xl font-black text-navy">
                     {selectedRegion.name} Commercial Fan Engineers
                   </h3>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-electric/40 bg-electric/10 px-3 py-1 font-mono text-xs font-bold text-electric">
-                  <span className="h-2 w-2 rounded-full bg-electric" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-brandRed-soft border border-brandRed/25 px-3 py-1 font-mono text-xs font-bold text-brandRed">
+                  <span className="h-2 w-2 rounded-full bg-brandRed" />
                   24/7 Dispatch Ready
                 </span>
               </div>
 
-              <p className="mt-5 text-sm sm:text-base leading-relaxed text-zinc-300">
+              <p className="mt-5 text-sm sm:text-base leading-relaxed text-slate-600">
                 {selectedRegion.coverageNote}
               </p>
 
-              <p className="mt-3 font-mono text-xs font-semibold text-electric">
-                {selectedRegion.responseNote}
-              </p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 rounded-xl bg-surface border border-slate-200 p-4 text-xs">
+                <div>
+                  <span className="font-mono font-bold uppercase tracking-wider text-brandBlue">
+                    Postcodes Covered
+                  </span>
+                  <p className="mt-1 font-mono font-semibold text-navy">
+                    {selectedRegion.postcodes}
+                  </p>
+                </div>
+                <div>
+                  <span className="font-mono font-bold uppercase tracking-wider text-brandBlue">
+                    Key Motorway Corridors
+                  </span>
+                  <p className="mt-1 font-semibold text-navy">
+                    {selectedRegion.corridors}
+                  </p>
+                </div>
+              </div>
 
-              {/* Key Towns & Cities Covered */}
               <div className="mt-6">
-                <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-zinc-400 mb-3">
-                  Key Locations &amp; Corridors Served in {selectedRegion.name}
+                <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-3">
+                  Major Towns &amp; Cities Served in {selectedRegion.name}
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {selectedRegion.hubs.map((city) => (
                     <div
                       key={city}
-                      className="flex items-center gap-2 rounded-lg border border-white/8 bg-obsidian/80 px-3 py-2 text-xs font-medium text-zinc-200"
+                      className="flex items-center gap-2 rounded-lg border border-slate-200 bg-surface px-3 py-2 text-xs font-semibold text-navy"
                     >
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-electric" />
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-brandBlue" />
                       <span className="truncate">{city}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="mt-7 flex flex-col sm:flex-row gap-3 pt-5 border-t border-white/10">
+              <div className="mt-7 flex flex-col sm:flex-row gap-3 pt-5 border-t border-slate-200">
                 <a
                   href={SITE.phoneHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-electric px-5 py-3.5 font-display text-sm font-extrabold text-obsidian transition hover:bg-electric-bright"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-brandRed px-5 py-3.5 font-display text-sm font-extrabold text-white shadow-red-glow transition hover:bg-brandRed-dark"
                 >
                   <PhoneCall className="h-4 w-4" />
                   Call {selectedRegion.name} Dispatch: {SITE.phoneDisplay}
@@ -249,7 +258,7 @@ export function ServiceAreasSection() {
                       serviceType: "24-Hour Emergency Extractor Fan Repair",
                     })
                   }
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-obsidian px-5 py-3.5 font-display text-sm font-bold text-white transition hover:border-electric hover:text-electric"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3.5 font-display text-sm font-bold text-white transition hover:bg-brandBlue"
                 >
                   <span>Book in {selectedRegion.name}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -257,16 +266,16 @@ export function ServiceAreasSection() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-graphite/70 px-5 py-4">
-              <p className="text-sm text-zinc-300">
-                Multi-site restaurant or hospitality group across multiple UK
-                regions?
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
+              <p className="text-sm font-medium text-navy">
+                Multi-site restaurant or hospitality group across England &amp;
+                Wales?
               </p>
               <Link
                 href="/service-areas/"
-                className="inline-flex items-center gap-1.5 font-display text-xs sm:text-sm font-bold text-electric hover:underline"
+                className="inline-flex items-center gap-1.5 font-display text-xs sm:text-sm font-extrabold text-brandBlue hover:text-navy transition"
               >
-                <span>View Full England &amp; Wales Coverage</span>
+                <span>View Full England &amp; Wales Directory</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

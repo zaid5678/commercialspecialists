@@ -3,15 +3,16 @@ import {
   AlertTriangle,
   CheckCircle2,
   Clock,
+  PackageCheck,
   PhoneCall,
   ShieldAlert,
-  Wrench,
   Zap,
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { EmergencyCtaBanner } from "@/components/EmergencyCtaBanner";
 import { QuoteForm } from "@/components/QuoteForm";
-import { SITE } from "@/data/site";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { EMERGENCY_FAQS, SITE, VAN_STOCK_SPARES } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "24-Hour Emergency Commercial Extractor Fan Repair",
@@ -56,7 +57,7 @@ const DISPATCH_STEPS = [
   {
     step: "01",
     title: "Call 07517758507 (24/7)",
-    body: "Speak directly with our extraction dispatch desk. We assess your fan type, phase supply, and symptom immediately.",
+    body: "Speak directly with our extraction dispatch desk. We assess your fan type, phase supply, and fault symptom immediately.",
   },
   {
     step: "02",
@@ -81,9 +82,10 @@ export default function EmergencyRepairPage() {
       <PageHero
         breadcrumb="24-Hour Emergency Repair"
         badge="24/7 Rapid Emergency Dispatch"
+        badgeVariant="red"
         title="24-Hour Emergency Commercial"
         highlight="Extractor Fan Repair"
-        description="Immediate breakdown response across England & Wales when your commercial kitchen canopy or extraction fan stops, trips, or locks out your gas supply."
+        description="Immediate breakdown response across England & Wales when your commercial kitchen canopy or extraction fan stops, trips your electrics, or locks out your gas supply."
         ctaLabel="Request Urgent Callback"
         quotePrefill={{
           serviceType: "24-Hour Emergency Extractor Fan Repair",
@@ -94,19 +96,20 @@ export default function EmergencyRepairPage() {
       />
 
       {/* Emergency Fault Matrix */}
-      <section className="border-b border-white/10 bg-graphite py-16 sm:py-20">
+      <section className="border-b border-slate-200 bg-surface py-16 sm:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-electric">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandRed">
               Breakdown Fault Coverage
             </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-white">
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-navy">
               Emergency Extraction Faults We Resolve 24/7
             </h2>
-            <p className="mt-3 text-base text-zinc-400">
+            <p className="mt-3 text-base text-slate-600">
               A dead extractor fan can close a commercial kitchen in minutes.
               Our engineers diagnose and fix both electrical and mechanical
-              extraction failures on all commercial canopy fan systems.
+              extraction failures across single-phase and three-phase commercial
+              canopy fan systems.
             </p>
           </div>
 
@@ -114,15 +117,15 @@ export default function EmergencyRepairPage() {
             {EMERGENCY_FAULTS.map((fault) => (
               <div
                 key={fault.title}
-                className="rounded-2xl p-6 card-surface card-surface-hover"
+                className="rounded-2xl p-6 premium-card"
               >
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-electric/35 bg-electric/10 text-electric">
+                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brandRed-soft border border-brandRed/25 text-brandRed">
                   <Zap className="h-5 w-5" />
                 </div>
-                <h3 className="font-display text-lg font-extrabold text-white">
+                <h3 className="font-display text-lg font-extrabold text-navy">
                   {fault.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                   {fault.detail}
                 </p>
               </div>
@@ -131,14 +134,14 @@ export default function EmergencyRepairPage() {
         </div>
       </section>
 
-      {/* 4-Step Dispatch Workflow */}
-      <section className="border-b border-white/10 bg-obsidian py-16 sm:py-20">
+      {/* 4-Step Dispatch Workflow + Van-Stocked Spares */}
+      <section className="border-b border-slate-200 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-electric">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue">
               Rapid Response Protocol
             </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-white">
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-navy">
               How Our 24-Hour Dispatch Works
             </h2>
           </div>
@@ -147,77 +150,127 @@ export default function EmergencyRepairPage() {
             {DISPATCH_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl border border-white/10 bg-graphite p-6"
+                className="rounded-2xl border border-slate-200 bg-surface p-6"
               >
-                <span className="font-mono text-3xl font-black text-electric">
+                <span className="font-mono text-3xl font-black text-brandBlue">
                   {item.step}
                 </span>
-                <h3 className="mt-4 font-display text-lg font-extrabold text-white">
+                <h3 className="mt-4 font-display text-lg font-extrabold text-navy">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   {item.body}
                 </p>
               </div>
             ))}
           </div>
 
-          {/* Safety Checklist + Form */}
-          <div className="mt-14 grid gap-8 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-5 rounded-2xl border border-electric/35 bg-graphite p-6 sm:p-8 space-y-5">
-              <div className="inline-flex items-center gap-2 text-electric font-mono text-xs font-bold uppercase tracking-wider">
-                <ShieldAlert className="h-4 w-4" />
-                While You Wait For Dispatch
-              </div>
-              <h3 className="font-display text-2xl font-black text-white">
-                Safe Immediate Checks
-              </h3>
-              <ul className="space-y-3 text-sm text-zinc-300">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-electric" />
-                  <span>
-                    Do not repeatedly reset a tripping breaker or RCD — this can
-                    destroy motor windings or inverters.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-electric" />
-                  <span>
-                    Never bypass your kitchen gas interlock when extraction is
-                    offline — carbon monoxide and heat build rapidly.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-electric" />
-                  <span>
-                    Ensure roof ladders, plant room keys, or loft hatches are
-                    accessible for our engineer to speed up repair.
-                  </span>
-                </li>
-              </ul>
-
-              <div className="rounded-xl border border-white/10 bg-obsidian p-4">
-                <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
-                  <Clock className="h-4 w-4 text-electric" />
-                  <span>24/7 Emergency Desk</span>
+          {/* Van-Stocked Spares Banner */}
+          <div className="mt-12 rounded-2xl bg-navy p-7 sm:p-9 text-white shadow-card-elevated">
+            <div className="grid gap-8 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-5 space-y-3">
+                <div className="inline-flex items-center gap-2 rounded-full bg-brandBlue/20 border border-brandBlue/40 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-brandBlue-light">
+                  <PackageCheck className="h-3.5 w-3.5" />
+                  First-Visit Fix Capability
                 </div>
-                <a
-                  href={SITE.phoneHref}
-                  className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-electric px-4 py-3 font-display text-sm font-extrabold text-obsidian transition hover:bg-electric-bright"
-                >
-                  <PhoneCall className="h-4 w-4" />
-                  Call Now: {SITE.phoneDisplay}
-                </a>
+                <h3 className="font-display text-2xl sm:text-3xl font-black text-white">
+                  What Our Emergency Engineers Carry On Board
+                </h3>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  Waiting days for a trade counter to open isn&apos;t an option
+                  when your restaurant is closed. Our mobile service vans are
+                  equipped with core commercial extraction parts.
+                </p>
+              </div>
+
+              <div className="lg:col-span-7 grid sm:grid-cols-2 gap-3">
+                {VAN_STOCK_SPARES.map((part) => (
+                  <div
+                    key={part}
+                    className="flex items-start gap-2.5 rounded-xl border border-white/12 bg-white/[0.05] px-4 py-3 text-sm text-slate-100"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brandBlue-light" />
+                    <span>{part}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Safety Checklist + Emergency FAQs + Online Dispatch Form */}
+      <section className="bg-surface py-16 sm:py-20">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-12 items-start">
+            <div className="lg:col-span-5 space-y-6">
+              <div className="rounded-2xl border border-brandRed/25 bg-white p-6 sm:p-7 shadow-card-soft space-y-5">
+                <div className="inline-flex items-center gap-2 text-brandRed font-mono text-xs font-extrabold uppercase tracking-wider">
+                  <ShieldAlert className="h-4 w-4" />
+                  While You Wait For Dispatch
+                </div>
+                <h3 className="font-display text-2xl font-black text-navy">
+                  Safe Immediate Site Checks
+                </h3>
+                <ul className="space-y-3 text-sm text-slate-700">
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brandRed" />
+                    <span>
+                      Do not repeatedly reset a tripping breaker or RCD — this
+                      can permanently destroy motor windings or inverter drives.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brandRed" />
+                    <span>
+                      Never bypass your kitchen gas interlock when extraction is
+                      offline — carbon monoxide and heat accumulate rapidly.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brandRed" />
+                    <span>
+                      Locate roof access keys, ladder hatches, or plant-room
+                      keys before our engineer arrives to save valuable repair
+                      time.
+                    </span>
+                  </li>
+                </ul>
+
+                <div className="rounded-xl bg-navy p-4 text-white">
+                  <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
+                    <Clock className="h-4 w-4 text-brandBlue-light" />
+                    <span>24/7 Emergency Desk</span>
+                  </div>
+                  <a
+                    href={SITE.phoneHref}
+                    className="mt-2.5 flex items-center justify-center gap-2 rounded-lg bg-brandRed px-4 py-3 font-display text-sm font-extrabold text-white transition hover:bg-brandRed-dark"
+                  >
+                    <PhoneCall className="h-4 w-4" />
+                    Call Now: {SITE.phoneDisplay}
+                  </a>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="font-display text-xl font-black text-navy mb-4">
+                  Emergency Call-Out FAQs
+                </h3>
+                <FaqAccordion items={EMERGENCY_FAQS} />
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl border border-white/12 bg-graphite p-6 sm:p-8">
+            <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-card-elevated">
               <div className="mb-5 flex items-center gap-2.5">
-                <AlertTriangle className="h-5 w-5 text-electric" />
-                <h3 className="font-display text-xl font-extrabold text-white">
+                <AlertTriangle className="h-5 w-5 text-brandRed" />
+                <h3 className="font-display text-xl sm:text-2xl font-black text-navy">
                   Log An Emergency Breakdown Online
                 </h3>
               </div>
+              <p className="text-sm text-slate-600 mb-6">
+                Enter your site postcode and fault symptoms for an immediate
+                callback from our on-duty commercial extraction engineer.
+              </p>
               <QuoteForm
                 prefill={{
                   serviceType: "24-Hour Emergency Extractor Fan Repair",

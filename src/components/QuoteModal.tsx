@@ -32,15 +32,15 @@ export function QuoteModal() {
       aria-labelledby="quote-modal-title"
     >
       <div
-        className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+        className="fixed inset-0 bg-navy/75 backdrop-blur-sm"
         onClick={closeQuoteModal}
       />
 
-      <div className="relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl border border-white/15 bg-graphite shadow-2xl">
-        {/* Modal Header */}
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/10 bg-graphite/95 backdrop-blur px-6 py-5">
+      <div className="relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
+        {/* Modal Header — Midnight Navy */}
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 bg-navy px-6 py-5 text-white">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-electric/35 bg-electric/10 px-3 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-electric">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-brandBlue/20 border border-brandBlue/40 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-brandBlue-light">
               <Zap className="h-3.5 w-3.5" />
               England &amp; Wales Commercial Dispatch
             </div>
@@ -50,11 +50,11 @@ export function QuoteModal() {
             >
               Request Emergency Repair or Free Quote
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-zinc-400">
+            <p className="mt-1 text-xs sm:text-sm text-slate-300">
               Speak directly to an extraction engineer on{" "}
               <a
                 href={SITE.phoneHref}
-                className="font-mono font-bold text-electric hover:underline"
+                className="font-mono font-bold text-white underline decoration-brandRed decoration-2 underline-offset-2 hover:text-brandBlue-light"
               >
                 {SITE.phoneDisplay}
               </a>{" "}
@@ -65,7 +65,7 @@ export function QuoteModal() {
             type="button"
             onClick={closeQuoteModal}
             aria-label="Close quote form"
-            className="rounded-lg border border-white/10 bg-obsidian p-2 text-zinc-400 transition hover:border-white/25 hover:text-white"
+            className="rounded-lg border border-white/15 bg-white/10 p-2 text-slate-200 transition hover:bg-white/20 hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
@@ -73,19 +73,19 @@ export function QuoteModal() {
 
         {/* Modal Body */}
         <div className="p-6">
-          <div className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-white/10 bg-obsidian px-4 py-3">
+          <div className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-200 bg-surface px-4 py-3">
             <div className="flex items-center gap-2.5">
               <span className="relative flex h-2.5 w-2.5 shrink-0">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-electric opacity-75 animate-beacon-ping" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-electric" />
+                <span className="absolute inline-flex h-full w-full rounded-full bg-brandRed opacity-75 animate-beacon-ping" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brandRed" />
               </span>
-              <span className="text-xs sm:text-sm font-medium text-zinc-200">
+              <span className="text-xs sm:text-sm font-semibold text-navy">
                 24/7 Emergency Engineers On Standby Now
               </span>
             </div>
             <a
               href={SITE.phoneHref}
-              className="inline-flex items-center justify-center gap-1.5 rounded-md bg-electric/15 border border-electric/40 px-3 py-1.5 font-mono text-xs font-bold text-electric transition hover:bg-electric hover:text-obsidian"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-brandRed px-3.5 py-2 font-mono text-xs font-bold text-white transition hover:bg-brandRed-dark"
             >
               <PhoneCall className="h-3.5 w-3.5" />
               {SITE.phoneDisplay}

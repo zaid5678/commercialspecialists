@@ -8,6 +8,7 @@ import { useQuoteModal, type QuotePrefill } from "./QuoteModalContext";
 interface PageHeroProps {
   breadcrumb: string;
   badge: string;
+  badgeVariant?: "blue" | "red";
   title: string;
   highlight?: string;
   description: string;
@@ -20,6 +21,7 @@ interface PageHeroProps {
 export function PageHero({
   breadcrumb,
   badge,
+  badgeVariant = "blue",
   title,
   highlight,
   description,
@@ -31,22 +33,22 @@ export function PageHero({
   const { openQuoteModal } = useQuoteModal();
 
   return (
-    <section className="relative overflow-hidden border-b border-white/10 bg-obsidian engineering-grid py-12 sm:py-16 lg:py-20">
+    <section className="relative overflow-hidden bg-navy blueprint-grid py-12 sm:py-16 lg:py-20 text-white">
       <div
-        className="pointer-events-none absolute inset-0 electric-radial-glow"
+        className="pointer-events-none absolute inset-0 navy-hero-glow"
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-6 flex items-center gap-1.5 text-xs font-mono text-zinc-400"
+          className="mb-6 flex items-center gap-1.5 text-xs font-mono text-slate-300"
         >
-          <Link href="/" className="hover:text-electric transition">
+          <Link href="/" className="hover:text-brandBlue-light transition">
             Home
           </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-zinc-600" />
-          <span className="text-zinc-200">{breadcrumb}</span>
+          <ChevronRight className="h-3.5 w-3.5 text-slate-500" />
+          <span className="text-white font-semibold">{breadcrumb}</span>
         </nav>
 
         <div
@@ -57,24 +59,32 @@ export function PageHero({
           }
         >
           <div className={imageSrc ? "lg:col-span-7 space-y-5" : "space-y-5"}>
-            <div className="inline-flex items-center gap-2 rounded-full border border-electric/40 bg-electric/10 px-3.5 py-1 font-mono text-[11px] font-extrabold uppercase tracking-widest text-electric">
-              <span className="h-1.5 w-1.5 rounded-full bg-electric" />
+            <div
+              className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono text-[11px] font-extrabold uppercase tracking-widest ${
+                badgeVariant === "red"
+                  ? "bg-brandRed text-white"
+                  : "border border-brandBlue/40 bg-brandBlue/20 text-brandBlue-light"
+              }`}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-white" />
               {badge}
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.08]">
               {title}{" "}
-              {highlight && <span className="text-electric">{highlight}</span>}
+              {highlight && (
+                <span className="text-brandBlue-light">{highlight}</span>
+              )}
             </h1>
 
-            <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-zinc-300">
+            <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-slate-200">
               {description}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3.5 pt-2">
               <a
                 href={SITE.phoneHref}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-electric px-6 py-3.5 font-display text-sm sm:text-base font-extrabold text-obsidian shadow-electric-sm transition hover:bg-electric-bright"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-brandRed px-6 py-3.5 font-display text-sm sm:text-base font-extrabold text-white shadow-red-glow transition hover:bg-brandRed-dark"
               >
                 <PhoneCall className="h-4 w-4" />
                 <span>Call 24/7: {SITE.phoneDisplay}</span>
@@ -83,7 +93,7 @@ export function PageHero({
               <button
                 type="button"
                 onClick={() => openQuoteModal(quotePrefill)}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/[0.03] px-6 py-3.5 font-display text-sm sm:text-base font-bold text-white transition hover:border-electric hover:text-electric"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/30 bg-white/[0.06] px-6 py-3.5 font-display text-sm sm:text-base font-bold text-white transition hover:border-brandBlue-light hover:bg-brandBlue"
               >
                 <span>{ctaLabel}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -93,7 +103,7 @@ export function PageHero({
 
           {imageSrc && (
             <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-graphite p-2 shadow-card-dark">
+              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-navy-mid p-2.5 shadow-2xl">
                 <div className="aspect-[16/10] overflow-hidden rounded-xl">
                   <img
                     src={imageSrc}

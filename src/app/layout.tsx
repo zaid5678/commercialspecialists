@@ -18,7 +18,7 @@ import { QuoteModalProvider } from "@/components/QuoteModalContext";
 import { QuoteModal } from "@/components/QuoteModal";
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0B",
+  themeColor: "#071B3A",
   width: "device-width",
   initialScale: 1,
 };
@@ -27,12 +27,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default:
-      "Commercial Fan Specialists | 24-Hour Extractor Fan Repair & TR19® Cleaning England & Wales",
-    template: "%s | Commercial Fan Specialists",
+      "Commercial Fan Repairs | 24-Hour Extractor Fan Repair & TR19® Cleaning England & Wales",
+    template: "%s | Commercial Fan Repairs",
   },
   description:
     "24-Hour Emergency Commercial Extractor Fan Repair, Fault Diagnosis & TR19® Compliant Extraction Cleaning across England & Wales for commercial kitchens, restaurants, hotels & takeaways. Call 07517758507.",
   keywords: [
+    "commercial fan repairs",
     "commercial extractor fan repair",
     "24 hour emergency extractor fan repair",
     "commercial kitchen extractor fan cleaning",
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
         url: "/images/hero-engineer.jpg",
         width: 1408,
         height: 768,
-        alt: "Commercial Fan Specialists engineer servicing an industrial commercial kitchen extractor fan",
+        alt: "Commercial Fan Repairs engineer servicing an industrial commercial kitchen extractor fan",
       },
     ],
   },
@@ -71,6 +72,7 @@ const jsonLd = {
   description:
     "24-Hour Emergency Commercial Extractor Fan Repair, Fault Diagnosis, Replacement & TR19® Compliant Extraction Cleaning across England & Wales.",
   telephone: SITE.phoneInternational,
+  email: SITE.email,
   areaServed: [
     "England",
     "Wales",
@@ -112,14 +114,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-GB" className="dark">
+    <html lang="en-GB">
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-obsidian text-white antialiased flex flex-col">
+      <body className="min-h-screen bg-white text-navy antialiased flex flex-col">
         <QuoteModalProvider>
           <Header />
           <main className="flex-1">{children}</main>

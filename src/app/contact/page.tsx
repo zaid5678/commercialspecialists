@@ -1,14 +1,32 @@
 import type { Metadata } from "next";
-import { Clock, MapPin, PhoneCall, ShieldCheck, Zap } from "lucide-react";
+import {
+  Camera,
+  CheckCircle2,
+  Clock,
+  Mail,
+  MapPin,
+  PhoneCall,
+  ShieldCheck,
+  Zap,
+} from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { QuoteForm } from "@/components/QuoteForm";
-import { SERVICE_REGIONS, SITE } from "@/data/site";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { HOME_FAQS, SERVICE_REGIONS, SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact & 24/7 Emergency Dispatch",
   description:
-    "Contact Commercial Fan Specialists for 24-hour emergency extractor fan repair, TR19® cleaning, or a free commercial quote across England & Wales. Call 07517758507.",
+    "Contact Commercial Fan Repairs for 24-hour emergency extractor fan repair, TR19® cleaning, or a free commercial quote across England & Wales. Call 07517758507.",
 };
+
+const FAST_QUOTE_TIPS = [
+  "Your commercial premises postcode and venue type",
+  "Whether the fan supply is single-phase (230V) or three-phase (400V)",
+  "Fan location (rooftop, external wall, loft/ceiling void, or plant room)",
+  "Observed symptoms (tripping RCD, grinding noise, gas interlock lockout, or TR19® clean due)",
+  "Make/model or photo of the fan data plate & speed controller if accessible",
+];
 
 export default function ContactPage() {
   return (
@@ -16,94 +34,138 @@ export default function ContactPage() {
       <PageHero
         breadcrumb="Contact"
         badge="24/7 Direct Dispatch & Quotes"
+        badgeVariant="red"
         title="Contact Commercial"
-        highlight="Fan Specialists"
+        highlight="Fan Repairs"
         description="Speak directly to our 24-hour commercial extraction breakdown line or request a fast quote for fan cleaning, motor repairs, or replacement installations across England & Wales."
         ctaLabel="Open Quick Quote Drawer"
       />
 
-      <section className="bg-graphite py-16 sm:py-20">
+      <section className="border-b border-slate-200 bg-surface py-16 sm:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 items-start">
             {/* Left: Direct Dispatch Contact Info */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-2xl border border-electric/45 bg-obsidian p-6 sm:p-8 shadow-electric-sm">
-                <div className="inline-flex items-center gap-2 rounded-full bg-electric/15 border border-electric/40 px-3 py-1 font-mono text-xs font-bold text-electric">
+              <div className="rounded-2xl bg-navy p-6 sm:p-8 text-white shadow-card-elevated">
+                <div className="inline-flex items-center gap-2 rounded-full bg-brandRed px-3 py-1 font-mono text-xs font-extrabold uppercase tracking-wider text-white">
                   <Zap className="h-3.5 w-3.5" />
                   24-Hour Emergency Hotline
                 </div>
                 <h2 className="mt-4 font-display text-2xl font-black text-white">
                   Need An Engineer Immediately?
                 </h2>
-                <p className="mt-2 text-sm text-zinc-400">
+                <p className="mt-2 text-sm text-slate-300 leading-relaxed">
                   If your commercial kitchen extraction has stopped, tripped, or
                   locked out your gas supply, call us directly for immediate
-                  engineer availability.
+                  engineer availability across England &amp; Wales.
                 </p>
 
                 <a
                   href={SITE.phoneHref}
-                  className="mt-5 flex w-full items-center justify-center gap-2.5 rounded-xl bg-electric px-6 py-4 font-mono text-lg font-extrabold text-obsidian animate-pulse-electric transition hover:bg-electric-bright"
+                  className="mt-5 flex w-full items-center justify-center gap-2.5 rounded-xl bg-brandRed px-6 py-4 font-mono text-lg font-extrabold text-white shadow-red-glow animate-pulse-red transition hover:bg-brandRed-dark"
                 >
                   <PhoneCall className="h-5 w-5" />
                   <span>{SITE.phoneDisplay}</span>
                 </a>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-obsidian p-6 space-y-4">
+              {/* Direct Details Card */}
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card-soft space-y-4">
                 <div className="flex items-start gap-3.5">
-                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-electric" />
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-brandBlue" />
                   <div>
-                    <h3 className="font-display text-sm font-bold text-white">
-                      Operating Hours
+                    <h3 className="font-display text-sm font-extrabold text-navy">
+                      Email &amp; Quotations Desk
                     </h3>
-                    <p className="mt-1 text-sm text-zinc-400">{SITE.hours}</p>
+                    <a
+                      href={`mailto:${SITE.email}`}
+                      className="mt-1 block text-sm font-medium text-brandBlue hover:underline"
+                    >
+                      {SITE.email}
+                    </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 border-t border-white/8 pt-4">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-electric" />
+                <div className="flex items-start gap-3.5 border-t border-slate-200 pt-4">
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-brandBlue" />
                   <div>
-                    <h3 className="font-display text-sm font-bold text-white">
-                      Service Coverage
+                    <h3 className="font-display text-sm font-extrabold text-navy">
+                      Operating Hours
                     </h3>
-                    <p className="mt-1 text-sm text-zinc-400">
-                      England &amp; Wales:{" "}
+                    <p className="mt-1 text-sm text-slate-600">{SITE.hours}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5 border-t border-slate-200 pt-4">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brandBlue" />
+                  <div>
+                    <h3 className="font-display text-sm font-extrabold text-navy">
+                      England &amp; Wales Service Coverage
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-600">
                       {SERVICE_REGIONS.map((r) => r.name).join(", ")}.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 border-t border-white/8 pt-4">
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-electric" />
+                <div className="flex items-start gap-3.5 border-t border-slate-200 pt-4">
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brandBlue" />
                   <div>
-                    <h3 className="font-display text-sm font-bold text-white">
-                      Standards &amp; Insurance
+                    <h3 className="font-display text-sm font-extrabold text-navy">
+                      Standards &amp; Commercial Insurance
                     </h3>
-                    <p className="mt-1 text-sm text-zinc-400">
-                      Fully insured commercial extraction engineers delivering
-                      TR19® standards-aligned degreasing and safe electrical
+                    <p className="mt-1 text-sm text-slate-600">
+                      £5M commercial public liability insured engineers
+                      delivering TR19® aligned degreasing and safe electrical
                       repairs.
                     </p>
                   </div>
                 </div>
               </div>
+
+              {/* Helpful Fast-Quote Info Card */}
+              <div className="rounded-2xl border border-brandBlue/25 bg-brandBlue-soft p-6">
+                <div className="flex items-center gap-2 font-mono text-xs font-extrabold uppercase tracking-wider text-brandBlue">
+                  <Camera className="h-4 w-4" />
+                  Help Us Quote Faster
+                </div>
+                <h3 className="mt-2 font-display text-base font-extrabold text-navy">
+                  Helpful Details To Include
+                </h3>
+                <ul className="mt-3 space-y-2 text-xs sm:text-sm text-navy">
+                  {FAST_QUOTE_TIPS.map((tip) => (
+                    <li key={tip} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brandBlue" />
+                      <span>{tip}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             {/* Right: Quote & Dispatch Form */}
-            <div className="lg:col-span-7 rounded-2xl border border-white/12 bg-obsidian p-6 sm:p-8 shadow-card-dark">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-electric">
-                Online Dispatch &amp; Quotation
-              </span>
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-black text-white">
-                Send Us Your Fan Details
-              </h2>
-              <p className="mt-2 mb-6 text-sm text-zinc-400">
-                Complete the form below for planned TR19® fan cleaning,
-                mechanical repairs, replacement quotes, or urgent breakdown
-                callbacks.
-              </p>
-              <QuoteForm />
+            <div className="lg:col-span-7 space-y-8">
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-card-elevated">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-brandBlue">
+                  Online Dispatch &amp; Quotation
+                </span>
+                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-black text-navy">
+                  Send Us Your Commercial Fan Details
+                </h2>
+                <p className="mt-2 mb-6 text-sm text-slate-600">
+                  Complete the form below for planned TR19® fan cleaning,
+                  mechanical repairs, replacement quotes, or urgent breakdown
+                  callbacks.
+                </p>
+                <QuoteForm />
+              </div>
+
+              <div>
+                <h3 className="font-display text-xl font-black text-navy mb-4">
+                  Frequently Asked Questions
+                </h3>
+                <FaqAccordion items={HOME_FAQS.slice(0, 4)} />
+              </div>
             </div>
           </div>
         </div>

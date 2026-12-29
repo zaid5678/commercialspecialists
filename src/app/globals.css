@@ -3,23 +3,23 @@
 @tailwind utilities;
 
 :root {
-  --bg-obsidian: #0a0a0b;
-  --bg-graphite: #121214;
-  --bg-gunmetal: #18181b;
-  --accent-electric: #39ff14;
-  --accent-electric-bright: #65ff00;
+  --brand-navy: #071b3a;
+  --brand-blue: #087bee;
+  --brand-red: #d71920;
+  --brand-white: #ffffff;
+  --brand-light: #f4f6f9;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #0a0a0b;
-    color: #ffffff;
+    background-color: #ffffff;
+    color: #071b3a;
   }
 
   body {
-    background-color: #0a0a0b;
-    color: #f4f4f5;
+    background-color: #ffffff;
+    color: #071b3a;
     font-family: "Inter", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -34,84 +34,97 @@
   }
 
   ::selection {
-    background-color: rgba(57, 255, 20, 0.25);
-    color: #ffffff;
+    background-color: rgba(8, 123, 238, 0.18);
+    color: #071b3a;
   }
 }
 
 @layer utilities {
-  .engineering-grid {
+  .blueprint-grid {
     background-image: linear-gradient(
         to right,
-        rgba(255, 255, 255, 0.03) 1px,
+        rgba(255, 255, 255, 0.045) 1px,
         transparent 1px
       ),
       linear-gradient(
         to bottom,
-        rgba(255, 255, 255, 0.03) 1px,
+        rgba(255, 255, 255, 0.045) 1px,
         transparent 1px
       );
-    background-size: 48px 48px;
+    background-size: 44px 44px;
   }
 
-  .electric-radial-glow {
-    background: radial-gradient(
-      650px circle at 75% 20%,
-      rgba(57, 255, 20, 0.09),
-      transparent 65%
+  .light-grid {
+    background-image: radial-gradient(
+      rgba(7, 27, 58, 0.08) 1px,
+      transparent 1px
     );
+    background-size: 24px 24px;
   }
 
-  .card-surface {
+  .navy-hero-glow {
+    background: radial-gradient(
+        700px circle at 82% 18%,
+        rgba(8, 123, 238, 0.24),
+        transparent 62%
+      ),
+      radial-gradient(
+        520px circle at 12% 85%,
+        rgba(215, 25, 32, 0.14),
+        transparent 58%
+      );
+  }
+
+  .premium-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 30px -12px rgba(7, 27, 58, 0.08),
+      0 2px 6px -1px rgba(7, 27, 58, 0.04);
+    transition: transform 220ms ease, box-shadow 220ms ease,
+      border-color 220ms ease;
+  }
+
+  .premium-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(8, 123, 238, 0.45);
+    box-shadow: 0 24px 48px -18px rgba(7, 27, 58, 0.16),
+      0 0 0 1px rgba(8, 123, 238, 0.12);
+  }
+
+  .navy-panel {
     background: linear-gradient(
       180deg,
-      rgba(24, 24, 27, 0.92) 0%,
-      rgba(18, 18, 20, 0.98) 100%
+      rgba(13, 41, 84, 0.9) 0%,
+      rgba(7, 27, 58, 0.98) 100%
     );
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .card-surface-hover {
-    transition: border-color 220ms ease, transform 220ms ease,
-      box-shadow 220ms ease;
-  }
-
-  .card-surface-hover:hover {
-    border-color: rgba(57, 255, 20, 0.45);
-    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9),
-      0 0 28px -10px rgba(57, 255, 20, 0.2);
-  }
-
-  .logo-blend {
-    mix-blend-mode: lighten;
+    border: 1px solid rgba(255, 255, 255, 0.12);
   }
 }
 
-/* Custom subtle dark scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0b;
+  background: #f4f6f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #94a3b8;
   border-radius: 9999px;
-  border: 2px solid #0a0a0b;
+  border: 2px solid #f4f6f9;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #071b3a;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-pulse-electric,
+  .animate-pulse-red,
   .animate-beacon-ping,
   .animate-ping,
   .animate-pulse {

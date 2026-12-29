@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
-import { Award, CheckCircle2, Clock, ShieldCheck, Wrench } from "lucide-react";
+import {
+  Award,
+  CheckCircle2,
+  ClipboardCheck,
+  Clock,
+  ShieldCheck,
+  Wrench,
+} from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { EmergencyCtaBanner } from "@/components/EmergencyCtaBanner";
-import { SECTORS_SERVED } from "@/data/site";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { KEY_METRICS, SECTOR_DETAILS } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "About Commercial Fan Specialists",
+  title: "About Commercial Fan Repairs",
   description:
-    "Dedicated commercial kitchen extractor fan engineers providing 24/7 emergency breakdown support, TR19® compliant cleaning, and mechanical replacements across England & Wales.",
+    "Dedicated UK commercial kitchen extractor fan engineers providing 24/7 emergency breakdown support, TR19® compliant cleaning, and mechanical replacements across England & Wales.",
 };
 
 const CORE_VALUES = [
@@ -28,9 +36,17 @@ const CORE_VALUES = [
   },
   {
     icon: Award,
-    title: "Fully Insured & Transparent Pricing",
-    body: "Fully insured for commercial hospitality premises, rooftop plant rooms, and multi-site groups, with honest diagnostics and upfront engineering quotes.",
+    title: "£5M Fully Insured & Transparent Pricing",
+    body: "Fully insured for commercial hospitality premises, rooftop plant rooms, and multi-site groups, with honest diagnostics and upfront written engineering quotes.",
   },
+];
+
+const FIVE_POINT_GUARANTEE = [
+  "Strict electrical lock-off isolation & site safety procedures on every visit",
+  "Honest repair-first diagnostics — we never sell replacements when a repair suffices",
+  "Mobile vans stocked with core commercial motors, capacitors, belts & controllers",
+  "Before-and-after photographic documentation for TR19® cleaning & major repairs",
+  "Clean, respectful engineers working neatly inside live or closed commercial kitchens",
 ];
 
 export default function AboutPage() {
@@ -41,20 +57,50 @@ export default function AboutPage() {
         badge="Specialist UK Extraction Engineers"
         title="Engineering Excellence For"
         highlight="Commercial Kitchens"
-        description="Commercial Fan Specialists is a dedicated UK commercial extraction engineering firm focused on keeping restaurants, hotels, takeaways, and catering facilities safe, compliant, and operational 24 hours a day."
+        description="Commercial Fan Repairs is a dedicated UK commercial extraction engineering firm focused on keeping restaurants, hotels, takeaways, and catering facilities safe, compliant, and operational 24 hours a day."
         ctaLabel="Speak With Our Team"
         imageSrc="/images/hero-engineer.jpg"
-        imageAlt="Commercial Fan Specialists engineer working on a heavy-duty rooftop kitchen extraction unit"
+        imageAlt="Commercial Fan Repairs engineer working on a heavy-duty rooftop kitchen extraction unit"
       />
 
-      {/* Values Grid */}
-      <section className="border-b border-white/10 bg-graphite py-16 sm:py-20">
+      {/* Key Operational Metrics Strip */}
+      <section className="border-b border-slate-200 bg-white py-10">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {KEY_METRICS.map((m, idx) => (
+              <div
+                key={m.label}
+                className="rounded-2xl border border-slate-200 bg-surface p-5"
+              >
+                <p
+                  className={`font-display text-2xl sm:text-3xl font-black ${
+                    idx === 0
+                      ? "text-brandRed"
+                      : idx === 2
+                        ? "text-brandBlue"
+                        : "text-navy"
+                  }`}
+                >
+                  {m.value}
+                </p>
+                <p className="mt-1 font-display text-sm font-extrabold text-navy">
+                  {m.label}
+                </p>
+                <p className="mt-0.5 text-xs text-slate-600">{m.subtext}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Core Values & 5-Point Engineering Guarantee */}
+      <section className="border-b border-slate-200 bg-surface py-16 sm:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-electric">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue">
               Why Hospitality Operators Choose Us
             </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-white">
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-navy">
               Dedicated Extraction Specialists — Not General Contractors
             </h2>
           </div>
@@ -65,91 +111,92 @@ export default function AboutPage() {
               return (
                 <div
                   key={val.title}
-                  className="rounded-2xl p-6 sm:p-8 card-surface card-surface-hover"
+                  className="rounded-2xl p-6 sm:p-8 premium-card"
                 >
-                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-electric/35 bg-electric/10 text-electric">
+                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brandBlue-soft border border-brandBlue/25 text-brandBlue">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="font-display text-xl font-extrabold text-white">
+                  <h3 className="font-display text-xl font-extrabold text-navy">
                     {val.title}
                   </h3>
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-400">
+                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
                     {val.body}
                   </p>
                 </div>
               );
             })}
           </div>
-        </div>
-      </section>
 
-      {/* Sectors We Support */}
-      <section className="border-b border-white/10 bg-obsidian py-16 sm:py-20">
-        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <span className="font-mono text-xs font-bold uppercase tracking-widest text-electric">
-                Industries We Protect
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-black text-white">
-                From Independent Takeaways to National Hotel Groups
-              </h2>
-              <p className="text-base leading-relaxed text-zinc-400">
-                Whether you run a single high-street takeaway facing an evening
-                breakdown or manage compliance across dozens of commercial
-                kitchens across England &amp; Wales, our engineers deliver rapid
-                response and documented hygiene standards.
-              </p>
-
-              <div className="grid sm:grid-cols-2 gap-3 pt-2">
-                {SECTORS_SERVED.map((sector) => (
+          {/* 5-Point Guarantee Banner */}
+          <div className="mt-12 rounded-2xl bg-navy p-7 sm:p-10 text-white shadow-card-elevated">
+            <div className="grid gap-8 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-5 space-y-3">
+                <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-brandBlue-light">
+                  <ClipboardCheck className="h-4 w-4" />
+                  Service Standards
+                </div>
+                <h3 className="font-display text-2xl sm:text-3xl font-black text-white">
+                  Our 5-Point Commercial Engineering Guarantee
+                </h3>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  Every call-out, TR19® clean, and replacement installation is
+                  delivered to clear commercial mechanical and hygiene
+                  standards.
+                </p>
+              </div>
+              <div className="lg:col-span-7 space-y-3">
+                {FIVE_POINT_GUARANTEE.map((point) => (
                   <div
-                    key={sector}
-                    className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-graphite px-4 py-3 text-sm font-medium text-zinc-200"
+                    key={point}
+                    className="flex items-start gap-3 rounded-xl border border-white/12 bg-white/[0.05] px-4 py-3 text-sm text-slate-100"
                   >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-electric" />
-                    <span>{sector}</span>
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brandBlue-light" />
+                    <span>{point}</span>
                   </div>
                 ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 grid gap-4 sm:grid-cols-2">
-              <div className="overflow-hidden rounded-2xl border border-white/12 bg-graphite">
-                <img
-                  src="/images/tr19-cleaning.jpg"
-                  alt="Spotless commercial extractor fan blades inspected for TR19 standards"
-                  className="h-56 w-full object-cover"
-                />
-                <div className="p-4">
-                  <p className="font-display text-sm font-bold text-white">
-                    TR19® Grease Hygiene Precision
-                  </p>
-                  <p className="mt-1 text-xs text-zinc-400">
-                    Deep mechanical degreasing &amp; compliance reporting
-                  </p>
-                </div>
-              </div>
-              <div className="overflow-hidden rounded-2xl border border-white/12 bg-graphite">
-                <img
-                  src="/images/motor-repair.jpg"
-                  alt="Commercial extraction motor terminal diagnostics and bearing inspection"
-                  className="h-56 w-full object-cover"
-                />
-                <div className="p-4">
-                  <p className="font-display text-sm font-bold text-white">
-                    Electrical &amp; Motor Mastery
-                  </p>
-                  <p className="mt-1 text-xs text-zinc-400">
-                    Multimeter fault-finding on 1-phase &amp; 3-phase systems
-                  </p>
-                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Detailed Sectors We Serve */}
+      <section className="border-b border-slate-200 bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-12">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue">
+              Industries We Protect
+            </span>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-navy">
+              From Independent Takeaways to National Hotel Groups
+            </h2>
+            <p className="mt-3 text-base text-slate-600">
+              Our engineers understand the unique extraction load, noise
+              constraints, and trading schedules of every commercial catering
+              environment across England &amp; Wales.
+            </p>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {SECTOR_DETAILS.map((sector) => (
+              <div
+                key={sector.title}
+                className="rounded-2xl border border-slate-200 bg-surface p-5 transition hover:border-brandBlue/40 hover:bg-white hover:shadow-card-soft"
+              >
+                <div className="mb-3 h-1.5 w-10 rounded-full bg-brandBlue" />
+                <h3 className="font-display text-base font-extrabold text-navy">
+                  {sector.title}
+                </h3>
+                <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {sector.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <TestimonialsSection />
       <EmergencyCtaBanner />
     </>
   );
