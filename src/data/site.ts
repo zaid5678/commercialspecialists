@@ -45,26 +45,53 @@ export const HERO_TRUST_BADGES = [
   },
 ];
 
-export const KEY_METRICS = [
+export interface KeyFeatureMetric {
+  id: "emergency" | "coverage" | "replacements" | "specialists";
+  headline: string;
+  headlineSecondLine?: string;
+  accent: "red" | "blue" | "white";
+  dotColor: "red" | "blue";
+  title: string;
+  description: string;
+}
+
+export const KEY_METRICS: KeyFeatureMetric[] = [
   {
-    value: "24/7",
-    label: "Emergency Dispatch",
-    subtext: "Live engineer desk 365 days a year",
+    id: "emergency",
+    headline: "24/7",
+    accent: "red",
+    dotColor: "red",
+    title: "Emergency Fan Repairs",
+    description:
+      "Rapid response for commercial extractor fan breakdowns and urgent ventilation failures.",
   },
   {
-    value: "8 Regions",
-    label: "England & Wales Fleet",
-    subtext: "London to Newcastle & across Wales",
+    id: "coverage",
+    headline: "UK-WIDE",
+    accent: "white",
+    dotColor: "blue",
+    title: "Nationwide Coverage",
+    description:
+      "Experienced engineers covering England and Wales, delivering on-site support.",
   },
   {
-    value: "TR19®",
-    label: "Grease Hygiene Aligned",
-    subtext: "Insurance-ready cleaning & reports",
+    id: "replacements",
+    headline: "FAST",
+    headlineSecondLine: "REPLACEMENTS",
+    accent: "blue",
+    dotColor: "blue",
+    title: "Rapid Fan Replacement",
+    description:
+      "Minimal downtime with professional commercial extractor fan replacement and installation.",
   },
   {
-    value: "1Φ & 3Φ",
-    label: "All Commercial Systems",
-    subtext: "Centrifugal, axial, inline & rooftop",
+    id: "specialists",
+    headline: "ALL TYPES",
+    accent: "white",
+    dotColor: "blue",
+    title: "Commercial Fan Specialists",
+    description:
+      "Centrifugal, axial, inline, rooftop and industrial extraction fans.",
   },
 ];
 

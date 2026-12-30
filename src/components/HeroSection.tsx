@@ -9,8 +9,9 @@ import {
   ShieldCheck,
   Wrench,
 } from "lucide-react";
-import { HERO_TRUST_BADGES, KEY_METRICS, SITE } from "@/data/site";
+import { HERO_TRUST_BADGES, SITE } from "@/data/site";
 import { useQuoteModal } from "./QuoteModalContext";
+import { HeroFeatureGrid } from "./HeroFeatureGrid";
 
 const BADGE_ICONS = [Clock, MapPin, ShieldCheck, Award];
 
@@ -219,43 +220,9 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Overlapping Floating Deep Royal Blue Metrics Strip */}
-      <div className="relative z-10 mx-auto -mt-12 max-w-[1400px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-brandBlue/40 bg-brandBlue/30 shadow-navy-elevated lg:grid-cols-4">
-          {KEY_METRICS.map((metric, idx) => (
-            <div
-              key={metric.label}
-              className="bg-navy-card p-5 sm:p-6 flex flex-col justify-between"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className={`font-display text-2xl sm:text-3xl font-black tracking-tight ${
-                    idx === 0
-                      ? "text-brandRed-light"
-                      : idx === 2
-                        ? "text-brandBlue-light"
-                        : "text-white"
-                  }`}
-                >
-                  {metric.value}
-                </span>
-                <span
-                  className={`h-2.5 w-2.5 rounded-full ${
-                    idx === 0 ? "bg-brandRed" : "bg-brandBlue"
-                  }`}
-                />
-              </div>
-              <div className="mt-2">
-                <p className="font-display text-xs sm:text-sm font-bold text-white">
-                  {metric.label}
-                </p>
-                <p className="mt-0.5 text-[11px] sm:text-xs text-surface-muted">
-                  {metric.subtext}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+      {/* Overlapping 2x2 Feature Card Grid matching client design */}
+      <div className="relative z-10 mx-auto -mt-14 max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <HeroFeatureGrid />
       </div>
     </section>
   );

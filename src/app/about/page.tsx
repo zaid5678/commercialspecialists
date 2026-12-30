@@ -8,9 +8,10 @@ import {
   Wrench,
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { HeroFeatureGrid } from "@/components/HeroFeatureGrid";
 import { EmergencyCtaBanner } from "@/components/EmergencyCtaBanner";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
-import { KEY_METRICS, SECTOR_DETAILS } from "@/data/site";
+import { SECTOR_DETAILS } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About Commercial Fan Repairs",
@@ -63,33 +64,10 @@ export default function AboutPage() {
         imageAlt="Commercial Fan Repairs engineer working on a heavy-duty rooftop kitchen extraction unit"
       />
 
-      {/* Key Operational Metrics Strip */}
-      <section className="border-b border-brandBlue/25 bg-navy-band py-10">
-        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {KEY_METRICS.map((m, idx) => (
-              <div
-                key={m.label}
-                className="rounded-2xl border border-brandBlue/30 bg-navy p-5 shadow-navy-card"
-              >
-                <p
-                  className={`font-display text-2xl sm:text-3xl font-black ${
-                    idx === 0
-                      ? "text-brandRed-light"
-                      : idx === 2
-                        ? "text-brandBlue-light"
-                        : "text-white"
-                  }`}
-                >
-                  {m.value}
-                </p>
-                <p className="mt-1 font-display text-sm font-extrabold text-white">
-                  {m.label}
-                </p>
-                <p className="mt-0.5 text-xs text-surface-muted">{m.subtext}</p>
-              </div>
-            ))}
-          </div>
+      {/* Key Operational Feature Boxes */}
+      <section className="border-b border-brandBlue/25 bg-navy-band py-12">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <HeroFeatureGrid />
         </div>
       </section>
 
