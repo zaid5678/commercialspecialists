@@ -26,6 +26,33 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Contact", href: "/contact/" },
 ];
 
+export interface BeforeAfterItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  beforeImage?: string;
+  beforeAlt: string;
+  afterImage?: string;
+  afterAlt: string;
+}
+
+export const BEFORE_AFTER_WORK: BeforeAfterItem[] = [
+  {
+    id: "fan-degreasing",
+    title: "Commercial Fan Degreasing",
+    subtitle: "TR19® Blade & Housing Clean",
+    beforeAlt: "Commercial extractor fan before TR19 degreasing",
+    afterAlt: "Commercial extractor fan after TR19 degreasing",
+  },
+  {
+    id: "fan-repair-replacement",
+    title: "Fan Repair & Replacement",
+    subtitle: "Motor, Impeller & Unit Overhaul",
+    beforeAlt: "Commercial extractor fan before repair and replacement",
+    afterAlt: "Commercial extractor fan after repair and replacement",
+  },
+];
+
 export const HERO_TRUST_BADGES = [
   {
     label: "24/7 Rapid Response",

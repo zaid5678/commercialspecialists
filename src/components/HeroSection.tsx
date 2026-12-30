@@ -2,18 +2,13 @@
 
 import {
   ArrowRight,
-  Award,
-  Clock,
-  MapPin,
+  Camera,
   PhoneCall,
-  ShieldCheck,
   Wrench,
 } from "lucide-react";
-import { HERO_TRUST_BADGES, SITE } from "@/data/site";
+import { BEFORE_AFTER_WORK, SITE } from "@/data/site";
 import { useQuoteModal } from "./QuoteModalContext";
 import { HeroFeatureGrid } from "./HeroFeatureGrid";
-
-const BADGE_ICONS = [Clock, MapPin, ShieldCheck, Award];
 
 export function HeroSection() {
   const { openQuoteModal } = useQuoteModal();
@@ -104,27 +99,89 @@ export function HeroSection() {
                 </a>
               </div>
 
-              {/* 4 Trust Badges */}
-              <div className="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-4">
-                {HERO_TRUST_BADGES.map((badge, index) => {
-                  const Icon = BADGE_ICONS[index];
-                  return (
+              {/* Our Work — Before & After Showcase */}
+              <div className="pt-4 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-brandBlue/30 pb-3">
+                  <div>
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-brandBlue-light">
+                      Before &amp; After Results
+                    </span>
+                    <h2 className="font-display text-xl sm:text-2xl font-black tracking-tight text-white">
+                      Our Work
+                    </h2>
+                  </div>
+                  <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold">
+                    <span className="rounded bg-brandRed px-2 py-0.5 text-white">
+                      BEFORE
+                    </span>
+                    <span className="text-white/40">→</span>
+                    <span className="rounded bg-brandBlue px-2 py-0.5 text-white">
+                      AFTER
+                    </span>
+                  </div>
+                </div>
+
+                <div className="grid gap-3.5 sm:grid-cols-2">
+                  {BEFORE_AFTER_WORK.map((project) => (
                     <div
-                      key={badge.label}
-                      className="rounded-xl border border-brandBlue/30 bg-navy-band/85 backdrop-blur-sm p-3.5 transition hover:border-brandBlue hover:bg-navy-card"
+                      key={project.id}
+                      className="rounded-xl border border-brandBlue/35 bg-navy-band/90 p-3 shadow-navy-card"
                     >
-                      <div className="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brandBlue/20 border border-brandBlue/40 text-brandBlue-light">
-                        <Icon className="h-4 w-4" />
+                      <div className="grid grid-cols-2 gap-2">
+                        {/* Before Photo Slot */}
+                        <div className="relative overflow-hidden rounded-lg border border-brandRed/40 bg-navy-deep aspect-[4/3]">
+                          {project.beforeImage ? (
+                            <img
+                              src={project.beforeImage}
+                              alt={project.beforeAlt}
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 p-2 text-center">
+                              <Camera className="h-5 w-5 text-brandRed-light/80" />
+                              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-surface-muted">
+                                Before Photo
+                              </span>
+                            </div>
+                          )}
+                          <span className="absolute top-1.5 left-1.5 rounded bg-brandRed px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider text-white shadow">
+                            Before
+                          </span>
+                        </div>
+
+                        {/* After Photo Slot */}
+                        <div className="relative overflow-hidden rounded-lg border border-brandBlue/50 bg-navy-deep aspect-[4/3]">
+                          {project.afterImage ? (
+                            <img
+                              src={project.afterImage}
+                              alt={project.afterAlt}
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 p-2 text-center">
+                              <Camera className="h-5 w-5 text-brandBlue-light/80" />
+                              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-surface-muted">
+                                After Photo
+                              </span>
+                            </div>
+                          )}
+                          <span className="absolute top-1.5 left-1.5 rounded bg-brandBlue px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider text-white shadow">
+                            After
+                          </span>
+                        </div>
                       </div>
-                      <p className="font-display text-xs font-bold leading-snug text-white">
-                        {badge.label}
-                      </p>
-                      <p className="mt-0.5 text-[11px] text-surface-muted leading-tight">
-                        {badge.sublabel}
-                      </p>
+
+                      <div className="mt-2.5 flex items-center justify-between gap-2 px-0.5">
+                        <p className="font-display text-xs font-extrabold text-white truncate">
+                          {project.title}
+                        </p>
+                        <p className="text-[10px] font-mono text-brandBlue-light truncate">
+                          {project.subtitle}
+                        </p>
+                      </div>
                     </div>
-                  );
-                })}
+                  ))}
+                </div>
               </div>
             </div>
 
