@@ -186,16 +186,13 @@ export const CORE_SERVICES: CoreService[] = [
 ];
 
 export const FAN_MANUFACTURERS = [
-  "Systemair",
   "Helios",
+  "Systemair",
+  "S&P",
   "Elta Fans",
-  "Vent-Axia",
-  "Nuaire",
-  "Vortice",
-  "Soler & Palau",
-  "Ziehl-Abegg",
-  "Woodcock & Wilson",
-  "FläktGroup",
+  "ruck Air Movement",
+  "Woods Air Movement",
+  "Ventorn",
 ];
 
 export interface CaseStudy {
@@ -705,7 +702,7 @@ export const HOME_FAQS: FaqItem[] = [
     question:
       "Do you repair all makes and models of commercial kitchen extractor fans?",
     answer:
-      "Yes. Our engineers work on all major UK and European commercial extraction fans — including Systemair, Helios, Elta, Vent-Axia, Nuaire, Vortice, Soler & Palau, Ziehl-Abegg, Woodcock & Wilson, and FläktGroup across boxed centrifugal, axial, inline, roof, and bifurcated units.",
+      "Yes. Our engineers supply, fit, and repair all major UK and European commercial extraction fans — including Helios, Systemair, S&P, Elta Fans, ruck Air Movement, Woods Air Movement, and Ventorn across boxed centrifugal, axial, inline, roof, and bifurcated units.",
   },
   {
     question:

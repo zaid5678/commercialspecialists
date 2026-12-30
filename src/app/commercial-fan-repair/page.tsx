@@ -12,7 +12,6 @@ import { EmergencyCtaBanner } from "@/components/EmergencyCtaBanner";
 import { QuoteForm } from "@/components/QuoteForm";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import {
-  FAN_MANUFACTURERS,
   FAN_TYPES_SUPPORTED,
   REPAIR_FAQS,
   REPAIR_VS_REPLACE_MATRIX,
@@ -164,20 +163,27 @@ export default function CommercialFanRepairPage() {
             </div>
           </div>
 
-          {/* Supported Brands */}
-          <div className="mt-10 rounded-2xl blue-panel p-6">
-            <p className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue-light mb-4">
-              Commercial Fan Brands Supported
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-              {FAN_MANUFACTURERS.map((brand) => (
-                <div
-                  key={brand}
-                  className="rounded-xl border border-brandBlue/25 bg-navy-band px-3 py-2.5 text-center font-display text-xs sm:text-sm font-extrabold text-white"
-                >
-                  {brand}
-                </div>
-              ))}
+          {/* Supported Brands Graphic */}
+          <div className="mt-10 rounded-2xl blue-panel p-6 sm:p-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-brandBlue/25 pb-4 mb-6">
+              <div>
+                <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-brandBlue-light">
+                  Multi-Brand Engineering Expertise
+                </p>
+                <h3 className="mt-1 font-display text-lg sm:text-xl font-extrabold text-white">
+                  We Repair, Clean &amp; Replace All Major Commercial Fan Makes
+                </h3>
+              </div>
+              <span className="font-mono text-xs font-semibold text-surface-muted">
+                Single-Phase &amp; Three-Phase • Direct &amp; Belt-Drive
+              </span>
+            </div>
+            <div className="overflow-hidden rounded-xl border border-brandBlue/35 bg-navy-deep shadow-navy-elevated">
+              <img
+                src="/images/fan-brands-banner.jpg"
+                alt="Fan brands we supply, fit and repair: Helios, Systemair, S&P, Elta Fans, ruck Air Movement, Woods Air Movement, and Ventorn Engineered Ventilation Services"
+                className="w-full h-auto block object-cover"
+              />
             </div>
           </div>
         </div>

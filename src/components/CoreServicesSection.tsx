@@ -10,7 +10,7 @@ import {
   Wrench,
   Zap,
 } from "lucide-react";
-import { CORE_SERVICES, FAN_MANUFACTURERS, SITE } from "@/data/site";
+import { CORE_SERVICES, SITE } from "@/data/site";
 import { useQuoteModal } from "./QuoteModalContext";
 
 const SERVICE_ICONS = [Zap, Sparkles, Wrench];
@@ -179,7 +179,7 @@ export function CoreServicesSection() {
           })}
         </div>
 
-        {/* Commercial Fan Manufacturers & Brands Strip */}
+        {/* Commercial Fan Manufacturers & Brands Banner */}
         <div className="mt-14 rounded-2xl blue-panel p-6 sm:p-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-brandBlue/25 pb-5">
             <div>
@@ -195,15 +195,12 @@ export function CoreServicesSection() {
             </span>
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
-            {FAN_MANUFACTURERS.map((brand) => (
-              <div
-                key={brand}
-                className="flex items-center justify-center rounded-xl border border-brandBlue/25 bg-navy-band px-3 py-3 text-center font-display text-xs sm:text-sm font-extrabold tracking-tight text-white transition hover:border-brandBlue hover:bg-brandBlue/20"
-              >
-                {brand}
-              </div>
-            ))}
+          <div className="mt-6 overflow-hidden rounded-xl border border-brandBlue/35 bg-navy-deep shadow-navy-elevated">
+            <img
+              src="/images/fan-brands-banner.jpg"
+              alt="Fan brands we supply, fit and repair: Helios, Systemair, S&P, Elta Fans, ruck Air Movement, Woods Air Movement, and Ventorn Engineered Ventilation Services"
+              className="w-full h-auto block object-cover"
+            />
           </div>
         </div>
       </div>
