@@ -18,9 +18,9 @@ import {
 } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Commercial Fan Repair, Motor Upgrades & Replacements",
+  title: "Commercial Fan Repairs",
   description:
-    "Specialist commercial extractor fan repair & replacement installations across England & Wales. Bearing replacements, speed controller repairs, motor rewinds/swaps & new boxed centrifugal fans.",
+    "Specialist commercial extractor fan repairs across England & Wales. Bearing replacements, speed controller repairs, motor rewinds/swaps & fault diagnosis.",
 };
 
 const REPAIR_CAPABILITIES = [
@@ -54,10 +54,10 @@ export default function CommercialFanRepairPage() {
   return (
     <>
       <PageHero
-        breadcrumb="Commercial Fan Repair"
+        breadcrumb="Commercial Fan Repairs"
         badge="Diagnosis, Repairs & Upgrades"
-        title="Commercial Fan Repair"
-        highlight="& Replacement Installations"
+        title="Commercial"
+        highlight="Fan Repairs"
         description="Precision fault diagnosis, bearing & motor rebuilds, speed controller fixes, and complete commercial extraction fan replacements engineered for heavy-duty hospitality environments."
         ctaLabel="Request Repair Quote"
         quotePrefill={{
