@@ -20,8 +20,8 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
             key={item.question}
             className={`rounded-xl border transition ${
               isOpen
-                ? "border-brandBlue/45 bg-white shadow-card-soft"
-                : "border-slate-200 bg-white hover:border-slate-300"
+                ? "border-brandBlue bg-navy-card shadow-navy-card"
+                : "border-brandBlue/25 bg-navy-band hover:border-brandBlue/55"
             }`}
           >
             <button
@@ -30,18 +30,18 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               aria-expanded={isOpen}
               className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
             >
-              <span className="font-display text-sm sm:text-base font-bold text-navy">
+              <span className="font-display text-sm sm:text-base font-bold text-white">
                 {item.question}
               </span>
               <ChevronDown
-                className={`h-5 w-5 shrink-0 text-brandBlue transition-transform duration-200 ${
+                className={`h-5 w-5 shrink-0 text-brandBlue-light transition-transform duration-200 ${
                   isOpen ? "rotate-180" : ""
                 }`}
               />
             </button>
 
             {isOpen && (
-              <div className="border-t border-slate-100 px-5 py-4 text-sm leading-relaxed text-slate-600">
+              <div className="border-t border-brandBlue/20 px-5 py-4 text-sm leading-relaxed text-surface-muted">
                 {item.answer}
               </div>
             )}

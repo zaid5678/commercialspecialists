@@ -33,21 +33,21 @@ export function PageHero({
   const { openQuoteModal } = useQuoteModal();
 
   return (
-    <section className="relative overflow-hidden bg-navy blueprint-grid py-12 sm:py-16 lg:py-20 text-white">
+    <section className="relative overflow-hidden border-b border-brandBlue/25 bg-navy blueprint-grid py-12 sm:py-16 lg:py-20 text-white">
       <div
-        className="pointer-events-none absolute inset-0 navy-hero-glow"
+        className="pointer-events-none absolute inset-0 blue-radial-glow"
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-6 flex items-center gap-1.5 text-xs font-mono text-slate-300"
+          className="mb-6 flex items-center gap-1.5 text-xs font-mono text-surface-muted"
         >
           <Link href="/" className="hover:text-brandBlue-light transition">
             Home
           </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-slate-500" />
+          <ChevronRight className="h-3.5 w-3.5 text-brandBlue/60" />
           <span className="text-white font-semibold">{breadcrumb}</span>
         </nav>
 
@@ -62,8 +62,8 @@ export function PageHero({
             <div
               className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono text-[11px] font-extrabold uppercase tracking-widest ${
                 badgeVariant === "red"
-                  ? "bg-brandRed text-white"
-                  : "border border-brandBlue/40 bg-brandBlue/20 text-brandBlue-light"
+                  ? "bg-brandRed text-white shadow-red-glow"
+                  : "border border-brandBlue/50 bg-brandBlue/20 text-brandBlue-light"
               }`}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-white" />
@@ -77,7 +77,7 @@ export function PageHero({
               )}
             </h1>
 
-            <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-slate-200">
+            <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-surface-muted">
               {description}
             </p>
 
@@ -93,7 +93,7 @@ export function PageHero({
               <button
                 type="button"
                 onClick={() => openQuoteModal(quotePrefill)}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/30 bg-white/[0.06] px-6 py-3.5 font-display text-sm sm:text-base font-bold text-white transition hover:border-brandBlue-light hover:bg-brandBlue"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-brandBlue px-6 py-3.5 font-display text-sm sm:text-base font-bold text-white shadow-blue-glow transition hover:bg-brandBlue-dark"
               >
                 <span>{ctaLabel}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -103,7 +103,7 @@ export function PageHero({
 
           {imageSrc && (
             <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-navy-mid p-2.5 shadow-2xl">
+              <div className="relative overflow-hidden rounded-2xl border border-brandBlue/35 bg-navy-card p-2.5 shadow-navy-elevated">
                 <div className="aspect-[16/10] overflow-hidden rounded-xl">
                   <img
                     src={imageSrc}

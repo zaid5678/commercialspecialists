@@ -31,13 +31,13 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full shadow-sm">
-      {/* Top Emergency Utility Bar — Midnight Navy with Deep Red Live Indicator */}
-      <div className="bg-navy text-white border-b border-white/10">
-        <div className="mx-auto flex max-w-[1460px] items-center justify-center lg:justify-between gap-4 px-3 py-2 sm:px-5 2xl:px-6">
+    <header className="sticky top-0 z-50 w-full shadow-lg">
+      {/* Top Emergency Utility Bar — Deepest Midnight Navy */}
+      <div className="bg-navy-deep text-white border-b border-brandBlue/25">
+        <div className="mx-auto flex max-w-[1480px] items-center justify-center lg:justify-between gap-4 px-3 py-2 sm:px-5 2xl:px-6">
           <a
             href={SITE.phoneHref}
-            className="group inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-[11px] sm:text-xs md:text-[13px] font-medium text-slate-100 transition hover:text-white"
+            className="group inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-[11px] sm:text-xs md:text-[13px] font-medium text-surface transition hover:text-white"
           >
             <span className="inline-flex items-center gap-1.5 rounded bg-brandRed px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
               <span className="relative flex h-1.5 w-1.5">
@@ -58,7 +58,7 @@ export function Header() {
             </span>
           </a>
 
-          <div className="hidden lg:flex items-center gap-4 text-[11px] font-mono text-slate-300 shrink-0">
+          <div className="hidden lg:flex items-center gap-4 text-[11px] font-mono text-surface-muted shrink-0">
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="h-3.5 w-3.5 text-brandBlue-light" />
               TR19® Compliant
@@ -69,10 +69,10 @@ export function Header() {
         </div>
       </div>
 
-      {/* Main Navigation Bar — Pure White Surface matching Brand Logo */}
-      <div className="bg-white/95 backdrop-blur-md border-b border-slate-200/90">
-        <div className="mx-auto flex max-w-[1460px] items-center justify-between gap-2 2xl:gap-4 px-3 py-2.5 sm:px-5 2xl:px-6">
-          {/* Left: Exact Brand Logo */}
+      {/* Main Navigation Bar — Midnight Navy Blue with Prominent Enlarged Logo */}
+      <div className="bg-navy/95 backdrop-blur-md border-b border-brandBlue/30">
+        <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-2 2xl:gap-4 px-3 py-2.5 sm:px-5 2xl:px-6">
+          {/* Left: Enlarged New Brand Logo */}
           <BrandLogo variant="header" />
 
           {/* Center Navigation (Desktop xl+) */}
@@ -86,10 +86,10 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative whitespace-nowrap rounded-lg px-2 2xl:px-2.5 py-2 text-[12px] 2xl:text-[13px] font-semibold transition ${
+                  className={`relative whitespace-nowrap rounded-lg px-1.5 2xl:px-2.5 py-2 text-[11.5px] 2xl:text-[13px] font-semibold transition ${
                     active
-                      ? "bg-brandBlue-soft text-brandBlue"
-                      : "text-navy/85 hover:bg-surface hover:text-brandBlue"
+                      ? "bg-brandBlue/20 text-white"
+                      : "text-surface-muted hover:bg-white/[0.08] hover:text-white"
                   }`}
                 >
                   {item.label}
@@ -104,11 +104,11 @@ export function Header() {
             })}
           </nav>
 
-          {/* Right: Pulsing Deep Red Emergency Button + Navy/Blue Quote Button */}
+          {/* Right: Pulsing Deep Red Emergency CTA + Electric Blue Quote CTA */}
           <div className="flex items-center gap-1.5 2xl:gap-2.5 shrink-0">
             <a
               href={SITE.phoneHref}
-              className="hidden sm:inline-flex items-center gap-1.5 2xl:gap-2 whitespace-nowrap rounded-lg bg-brandRed px-3 2xl:px-4 py-2.5 font-display text-[11.5px] 2xl:text-[13px] font-extrabold tracking-tight text-white shadow-red-glow animate-pulse-red transition hover:bg-brandRed-dark"
+              className="hidden sm:inline-flex items-center gap-1.5 2xl:gap-2 whitespace-nowrap rounded-lg bg-brandRed px-2.5 2xl:px-4 py-2.5 font-display text-[11.5px] 2xl:text-[13px] font-extrabold tracking-tight text-white shadow-red-glow animate-pulse-red transition hover:bg-brandRed-dark"
             >
               <PhoneCall className="h-3.5 w-3.5 shrink-0" />
               <span>Emergency Repair: {SITE.phoneDisplay}</span>
@@ -117,7 +117,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => openQuoteModal()}
-              className="hidden md:inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-navy px-3 2xl:px-4 py-2.5 font-display text-[11.5px] 2xl:text-[13px] font-bold text-white transition hover:bg-brandBlue"
+              className="hidden md:inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-brandBlue px-3 2xl:px-4 py-2.5 font-display text-[11.5px] 2xl:text-[13px] font-bold text-white shadow-blue-glow transition hover:bg-brandBlue-dark"
             >
               Get a Quote
             </button>
@@ -138,7 +138,7 @@ export function Header() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "Close menu" : "Open navigation menu"}
-              className="inline-flex xl:hidden items-center justify-center rounded-lg border border-slate-200 bg-surface p-2.5 text-navy transition hover:border-brandBlue hover:text-brandBlue"
+              className="inline-flex xl:hidden items-center justify-center rounded-lg border border-brandBlue/35 bg-navy-card p-2.5 text-white transition hover:border-brandBlue hover:bg-brandBlue"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" />
@@ -150,9 +150,9 @@ export function Header() {
         </div>
       </div>
 
-      {/* Tablet / Mobile Navigation Drawer */}
+      {/* Tablet / Mobile Navigation Drawer — Rich Midnight Navy */}
       {mobileOpen && (
-        <div className="absolute inset-x-0 top-full h-[calc(100dvh-100%)] z-50 xl:hidden overflow-y-auto border-t border-slate-200 bg-white">
+        <div className="absolute inset-x-0 top-full h-[calc(100dvh-100%)] z-50 xl:hidden overflow-y-auto border-t border-brandBlue/30 bg-navy">
           <div className="mx-auto flex max-w-2xl flex-col gap-6 px-5 py-6 pb-28">
             <nav
               aria-label="Mobile Navigation"
@@ -166,8 +166,8 @@ export function Header() {
                     href={item.href}
                     className={`flex items-center justify-between rounded-xl border px-4 py-3.5 font-display text-base font-bold transition ${
                       active
-                        ? "border-brandBlue/40 bg-brandBlue-soft text-brandBlue"
-                        : "border-slate-200 bg-surface text-navy hover:border-brandBlue/40 hover:text-brandBlue"
+                        ? "border-brandBlue bg-brandBlue/20 text-white"
+                        : "border-brandBlue/20 bg-navy-band text-surface hover:border-brandBlue hover:text-white"
                     }`}
                   >
                     <span>{item.label}</span>
@@ -181,7 +181,7 @@ export function Header() {
               })}
             </nav>
 
-            <div className="space-y-3 border-t border-slate-200 pt-5">
+            <div className="space-y-3 border-t border-brandBlue/25 pt-5">
               <a
                 href={SITE.phoneHref}
                 className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-brandRed px-5 py-4 font-display text-base font-extrabold text-white shadow-red-glow"
@@ -196,14 +196,14 @@ export function Header() {
                   setMobileOpen(false);
                   openQuoteModal();
                 }}
-                className="flex w-full items-center justify-center rounded-xl bg-navy px-5 py-3.5 font-display text-base font-bold text-white transition hover:bg-brandBlue"
+                className="flex w-full items-center justify-center rounded-xl bg-brandBlue px-5 py-3.5 font-display text-base font-bold text-white shadow-blue-glow transition hover:bg-brandBlue-dark"
               >
                 Get a Free Quote
               </button>
             </div>
 
-            <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-surface p-4 text-xs text-slate-600">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-brandBlue" />
+            <div className="flex items-center gap-3 rounded-xl border border-brandBlue/25 bg-navy-band p-4 text-xs text-surface-muted">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-brandBlue-light" />
               <span>
                 TR19® Compliant Commercial Extraction Specialists • Fully
                 Insured Engineers Across England &amp; Wales

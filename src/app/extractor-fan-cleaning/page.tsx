@@ -145,14 +145,14 @@ export default function ExtractorFanCleaningPage() {
         imageAlt="Spotless stainless steel commercial kitchen centrifugal extractor fan impeller inspected after TR19 degreasing"
       />
 
-      {/* Why TR19 Cleaning Matters — Risk Strip */}
-      <section className="border-b border-slate-200 bg-white py-14 sm:py-16">
+      {/* Risk Strip */}
+      <section className="border-b border-brandBlue/25 bg-navy-band py-14 sm:py-16">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandRed">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandRed-light">
               Fire Safety &amp; Compliance Risk
             </span>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-black text-navy">
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-black text-white">
               Why Neglected Commercial Extractor Fans Cost Kitchens Thousands
             </h2>
           </div>
@@ -161,13 +161,13 @@ export default function ExtractorFanCleaningPage() {
             {GREASE_RISKS.map((risk) => (
               <div
                 key={risk.title}
-                className="rounded-2xl border border-slate-200 bg-surface p-5"
+                className="rounded-2xl border border-brandBlue/25 bg-navy p-5 shadow-navy-card"
               >
-                <AlertTriangle className="h-5 w-5 text-brandRed mb-3" />
-                <h3 className="font-display text-base font-extrabold text-navy">
+                <AlertTriangle className="h-5 w-5 text-brandRed-light mb-3" />
+                <h3 className="font-display text-base font-extrabold text-white">
                   {risk.title}
                 </h3>
-                <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="mt-2 text-xs sm:text-sm text-surface-muted leading-relaxed">
                   {risk.detail}
                 </p>
               </div>
@@ -176,17 +176,17 @@ export default function ExtractorFanCleaningPage() {
         </div>
       </section>
 
-      {/* What's Included */}
-      <section className="border-b border-slate-200 bg-surface py-16 sm:py-20">
+      {/* What's Included + 6-Stage Methodology */}
+      <section className="border-b border-brandBlue/25 bg-navy blueprint-grid py-16 sm:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue-light">
               Specialist Hygiene Scope
             </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-navy">
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-white">
               What Our Commercial Extractor Fan Clean Delivers
             </h2>
-            <p className="mt-3 text-base text-slate-600">
+            <p className="mt-3 text-base text-surface-muted">
               Unlike basic canopy wiping, we open the extraction fan assembly,
               deep-degrease the impeller blades and scroll housing, and perform
               a full mechanical health check on the motor and bearings.
@@ -199,15 +199,15 @@ export default function ExtractorFanCleaningPage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl p-6 sm:p-7 premium-card"
+                  className="rounded-2xl p-6 sm:p-7 blue-card"
                 >
-                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brandBlue-soft border border-brandBlue/25 text-brandBlue">
+                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brandBlue/20 border border-brandBlue/40 text-brandBlue-light">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="font-display text-xl font-extrabold text-navy">
+                  <h3 className="font-display text-xl font-extrabold text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2.5 text-sm leading-relaxed text-surface-muted">
                     {item.detail}
                   </p>
                 </div>
@@ -216,7 +216,7 @@ export default function ExtractorFanCleaningPage() {
           </div>
 
           {/* 6-Step Engineering Methodology */}
-          <div className="mt-14 rounded-2xl bg-navy p-7 sm:p-10 text-white shadow-card-elevated">
+          <div className="mt-14 rounded-2xl blue-panel p-7 sm:p-10 text-white">
             <div className="max-w-2xl mb-8">
               <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue-light">
                 Step-By-Step Process
@@ -229,7 +229,7 @@ export default function ExtractorFanCleaningPage() {
               {CLEANING_METHODOLOGY.map((stage) => (
                 <div
                   key={stage.step}
-                  className="rounded-xl border border-white/12 bg-white/[0.05] p-5"
+                  className="rounded-xl border border-brandBlue/25 bg-navy-band p-5"
                 >
                   <span className="font-mono text-xl font-black text-brandBlue-light">
                     {stage.step}
@@ -237,7 +237,7 @@ export default function ExtractorFanCleaningPage() {
                   <h4 className="mt-2 font-display text-base font-extrabold text-white">
                     {stage.title}
                   </h4>
-                  <p className="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <p className="mt-1.5 text-xs sm:text-sm text-surface-muted leading-relaxed">
                     {stage.detail}
                   </p>
                 </div>
@@ -248,19 +248,19 @@ export default function ExtractorFanCleaningPage() {
       </section>
 
       {/* TR19 Frequency Table + FAQs + Booking Form */}
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-navy-band py-16 sm:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 items-start">
             <div className="lg:col-span-5 space-y-6">
               <div>
-                <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-brandBlue">
+                <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-brandBlue-light">
                   <ShieldCheck className="h-4 w-4" />
                   TR19® Hygiene Schedule Guide
                 </div>
-                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-black text-navy">
+                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-black text-white">
                   Recommended Commercial Cleaning Intervals
                 </h2>
-                <p className="mt-2 text-sm text-slate-600">
+                <p className="mt-2 text-sm text-surface-muted">
                   UK building insurers stipulate TR19® aligned cleaning
                   schedules based on daily cooking hours and grease output.
                 </p>
@@ -270,67 +270,65 @@ export default function ExtractorFanCleaningPage() {
                 {TR19_FREQUENCY.map((row) => (
                   <div
                     key={row.usage}
-                    className="rounded-xl border border-slate-200 bg-surface p-4"
+                    className="rounded-xl border border-brandBlue/25 bg-navy p-4"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-display text-sm font-extrabold text-navy">
+                      <h3 className="font-display text-sm font-extrabold text-white">
                         {row.usage}
                       </h3>
                       <span className="rounded-md bg-brandBlue px-2.5 py-0.5 font-mono text-xs font-bold text-white">
                         {row.interval}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-xs text-slate-600">
+                    <p className="mt-1.5 text-xs text-surface-muted">
                       {row.examples}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="rounded-xl border border-brandBlue/25 bg-brandBlue-soft p-5 space-y-2.5 text-xs sm:text-sm text-navy">
-                <p className="font-display font-extrabold text-navy">
+              <div className="rounded-xl border border-brandBlue/40 bg-brandBlue/15 p-5 space-y-2.5 text-xs sm:text-sm text-surface">
+                <p className="font-display font-extrabold text-white">
                   Out-Of-Hours &amp; Night Scheduling Available
                 </p>
-                <p className="text-slate-700">
+                <p className="text-surface-muted">
                   We work around your kitchen trading hours — including early
                   mornings and overnight cleans — so you never lose covers.
                 </p>
                 <ul className="space-y-1.5 pt-1">
                   <li className="flex items-center gap-2 font-medium">
-                    <CheckCircle2 className="h-4 w-4 text-brandBlue shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 text-brandBlue-light shrink-0" />
                     <span>Zero disruption to lunch or dinner service</span>
                   </li>
                   <li className="flex items-center gap-2 font-medium">
-                    <CheckCircle2 className="h-4 w-4 text-brandBlue shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 text-brandBlue-light shrink-0" />
                     <span>Full motor &amp; bearing health check included</span>
                   </li>
                 </ul>
               </div>
 
               <div>
-                <h3 className="font-display text-xl font-black text-navy mb-4">
+                <h3 className="font-display text-xl font-black text-white mb-4">
                   TR19® Cleaning FAQs
                 </h3>
                 <FaqAccordion items={CLEANING_FAQS} />
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-surface p-6 sm:p-8 shadow-card-soft">
-              <div className="rounded-xl bg-white p-6 sm:p-7 border border-slate-200">
-                <h3 className="font-display text-xl sm:text-2xl font-black text-navy mb-2">
-                  Book Commercial Extractor Fan Cleaning
-                </h3>
-                <p className="text-sm text-slate-600 mb-6">
-                  Request a fast quote for one-off deep degreasing or scheduled
-                  TR19® maintenance contracts across England &amp; Wales.
-                </p>
-                <QuoteForm
-                  prefill={{
-                    serviceType: "Commercial Extractor Fan Cleaning (TR19®)",
-                    urgency: "Planned — Schedule Within 7 Days",
-                  }}
-                />
-              </div>
+            <div className="lg:col-span-7 rounded-2xl blue-panel p-6 sm:p-8">
+              <h3 className="font-display text-xl sm:text-2xl font-black text-white mb-2">
+                Book Commercial Extractor Fan Cleaning
+              </h3>
+              <p className="text-sm text-surface-muted mb-6">
+                Request a fast quote for one-off deep degreasing or scheduled
+                TR19® maintenance contracts across England &amp; Wales.
+              </p>
+              <QuoteForm
+                prefill={{
+                  serviceType: "Commercial Extractor Fan Cleaning (TR19®)",
+                  urgency: "Planned — Schedule Within 7 Days",
+                }}
+              />
             </div>
           </div>
         </div>

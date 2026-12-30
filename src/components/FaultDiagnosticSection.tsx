@@ -29,9 +29,9 @@ export function FaultDiagnosticSection() {
   const isCritical = activeSymptom.severity.startsWith("CRITICAL");
 
   return (
-    <section className="relative overflow-hidden bg-navy blueprint-grid py-16 sm:py-24 text-white">
+    <section className="relative overflow-hidden border-b border-brandBlue/25 bg-navy blueprint-grid py-16 sm:py-24 text-white">
       <div
-        className="pointer-events-none absolute inset-0 navy-hero-glow opacity-75"
+        className="pointer-events-none absolute inset-0 blue-radial-glow opacity-70"
         aria-hidden="true"
       />
 
@@ -40,14 +40,14 @@ export function FaultDiagnosticSection() {
           {/* Left: Interactive Engineering Fault Triage */}
           <div className="lg:col-span-7 space-y-6">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-brandBlue/40 bg-brandBlue/15 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-brandBlue-light">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brandBlue/45 bg-brandBlue/20 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-brandBlue-light">
                 <Activity className="h-3.5 w-3.5" />
                 Interactive Fault Diagnostic Tool
               </div>
               <h2 className="mt-4 font-display text-3xl sm:text-4xl font-black tracking-tight text-white">
                 Diagnosing Commercial Kitchen Fan Faults Fast
               </h2>
-              <p className="mt-3 text-base text-slate-300 leading-relaxed">
+              <p className="mt-3 text-base text-surface-muted leading-relaxed">
                 Select the fault symptom affecting your canopy or extraction
                 system to view likely mechanical or electrical root causes,
                 immediate safety guidance, and our typical first-visit repair
@@ -73,7 +73,7 @@ export function FaultDiagnosticSection() {
                     className={`rounded-lg border px-3.5 py-2.5 text-left text-xs sm:text-sm font-bold transition ${
                       selected
                         ? "border-brandBlue bg-brandBlue text-white shadow-blue-glow"
-                        : "border-white/15 bg-white/[0.06] text-slate-200 hover:border-brandBlue-light hover:bg-white/[0.1] hover:text-white"
+                        : "border-brandBlue/25 bg-navy-band text-surface hover:border-brandBlue hover:bg-navy-card hover:text-white"
                     }`}
                   >
                     {item.symptom}
@@ -82,17 +82,17 @@ export function FaultDiagnosticSection() {
               })}
             </div>
 
-            {/* Crisp Pure White Diagnostic Readout Panel */}
-            <div className="rounded-2xl bg-white p-6 sm:p-8 text-navy shadow-2xl border border-slate-200">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-                <h3 className="font-display text-lg sm:text-xl font-black text-navy">
+            {/* Elevated Deep Royal Blue Diagnostic Readout Panel */}
+            <div className="rounded-2xl blue-panel p-6 sm:p-8 text-white">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-brandBlue/25 pb-4">
+                <h3 className="font-display text-lg sm:text-xl font-black text-white">
                   {activeSymptom.symptom}
                 </h3>
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider ${
                     isCritical
                       ? "bg-brandRed text-white"
-                      : "bg-brandBlue-soft text-brandBlue border border-brandBlue/30"
+                      : "bg-brandBlue/25 text-brandBlue-light border border-brandBlue/45"
                   }`}
                 >
                   <AlertOctagon className="h-3.5 w-3.5" />
@@ -102,16 +102,16 @@ export function FaultDiagnosticSection() {
 
               <div className="mt-5 space-y-5">
                 <div>
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-slate-500">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-brandBlue-light">
                     Common Engineering Root Causes
                   </p>
                   <ul className="mt-3 space-y-2.5">
                     {activeSymptom.likelyCauses.map((cause) => (
                       <li
                         key={cause}
-                        className="flex items-start gap-2.5 text-sm font-medium text-navy"
+                        className="flex items-start gap-2.5 text-sm font-medium text-surface"
                       >
-                        <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-brandBlue" />
+                        <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-brandBlue-light" />
                         <span>{cause}</span>
                       </li>
                     ))}
@@ -119,28 +119,28 @@ export function FaultDiagnosticSection() {
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-xl border border-brandRed/25 bg-brandRed-soft p-4">
+                  <div className="rounded-xl border border-brandRed/45 bg-brandRed/15 p-4">
                     <div className="flex items-start gap-2.5">
-                      <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-brandRed" />
+                      <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-brandRed-light" />
                       <div>
-                        <p className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-brandRed">
+                        <p className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-brandRed-light">
                           Immediate Site Safety
                         </p>
-                        <p className="mt-1 text-xs sm:text-sm leading-relaxed text-navy">
+                        <p className="mt-1 text-xs sm:text-sm leading-relaxed text-surface">
                           {activeSymptom.immediateAction}
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-brandBlue/25 bg-brandBlue-soft p-4">
+                  <div className="rounded-xl border border-brandBlue/40 bg-brandBlue/15 p-4">
                     <div className="flex items-start gap-2.5">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brandBlue" />
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brandBlue-light" />
                       <div>
-                        <p className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-brandBlue">
+                        <p className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-brandBlue-light">
                           Typical Engineering Fix
                         </p>
-                        <p className="mt-1 text-xs sm:text-sm leading-relaxed text-navy">
+                        <p className="mt-1 text-xs sm:text-sm leading-relaxed text-surface">
                           {activeSymptom.typicalFix}
                         </p>
                       </div>
@@ -167,7 +167,7 @@ export function FaultDiagnosticSection() {
                         notes: `Reported symptom: ${activeSymptom.symptom}`,
                       })
                     }
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3.5 font-display text-sm font-bold text-white transition hover:bg-brandBlue"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-brandBlue px-5 py-3.5 font-display text-sm font-bold text-white shadow-blue-glow transition hover:bg-brandBlue-dark"
                   >
                     <span>Book Engineer Diagnosis</span>
                     <ArrowRight className="h-4 w-4" />
@@ -177,12 +177,11 @@ export function FaultDiagnosticSection() {
             </div>
           </div>
 
-          {/* Right: Van-Stocked Spares & Supported Systems */}
+          {/* Right: Van-Stocked Spares & Supported Fans */}
           <div className="lg:col-span-5 space-y-5">
-            {/* Van-Stocked Spares Card */}
-            <div className="rounded-2xl navy-panel p-6 shadow-xl">
-              <div className="flex items-center gap-3 border-b border-white/12 pb-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brandBlue text-white">
+            <div className="rounded-2xl blue-panel p-6">
+              <div className="flex items-center gap-3 border-b border-brandBlue/25 pb-4">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brandBlue text-white shadow-blue-glow">
                   <PackageCheck className="h-5 w-5" />
                 </div>
                 <div>
@@ -199,7 +198,7 @@ export function FaultDiagnosticSection() {
                 {VAN_STOCK_SPARES.map((part) => (
                   <li
                     key={part}
-                    className="flex items-start gap-2.5 text-sm text-slate-200"
+                    className="flex items-start gap-2.5 text-sm text-surface"
                   >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brandBlue-light" />
                     <span>{part}</span>
@@ -208,16 +207,16 @@ export function FaultDiagnosticSection() {
               </ul>
             </div>
 
-            {/* Supported Fan Types */}
-            <div className="rounded-2xl navy-panel p-6 shadow-xl">
+            {/* Supported Extraction Fans — Updated Heading */}
+            <div className="rounded-2xl blue-panel p-6">
               <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-brandBlue-light">
-                Extraction Hardware We Service
+                Extraction Fans We Service
               </p>
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {FAN_TYPES_SUPPORTED.map((fanType) => (
                   <div
                     key={fanType}
-                    className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-medium text-slate-100"
+                    className="flex items-center gap-2 rounded-lg border border-brandBlue/25 bg-navy-band px-3 py-2 text-xs font-medium text-surface"
                   >
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brandRed" />
                     <span>{fanType}</span>

@@ -13,13 +13,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #ffffff;
-    color: #071b3a;
+    background-color: #071b3a;
+    color: #ffffff;
   }
 
   body {
-    background-color: #ffffff;
-    color: #071b3a;
+    background-color: #071b3a;
+    color: #f4f6f9;
     font-family: "Inter", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -34,8 +34,8 @@
   }
 
   ::selection {
-    background-color: rgba(8, 123, 238, 0.18);
-    color: #071b3a;
+    background-color: rgba(8, 123, 238, 0.45);
+    color: #ffffff;
   }
 }
 
@@ -43,61 +43,66 @@
   .blueprint-grid {
     background-image: linear-gradient(
         to right,
-        rgba(255, 255, 255, 0.045) 1px,
+        rgba(71, 163, 255, 0.065) 1px,
         transparent 1px
       ),
       linear-gradient(
         to bottom,
-        rgba(255, 255, 255, 0.045) 1px,
+        rgba(71, 163, 255, 0.065) 1px,
         transparent 1px
       );
     background-size: 44px 44px;
   }
 
-  .light-grid {
-    background-image: radial-gradient(
-      rgba(7, 27, 58, 0.08) 1px,
-      transparent 1px
-    );
-    background-size: 24px 24px;
-  }
-
-  .navy-hero-glow {
+  .blue-radial-glow {
     background: radial-gradient(
-        700px circle at 82% 18%,
-        rgba(8, 123, 238, 0.24),
+        760px circle at 82% 16%,
+        rgba(8, 123, 238, 0.34),
         transparent 62%
       ),
       radial-gradient(
-        520px circle at 12% 85%,
-        rgba(215, 25, 32, 0.14),
+        520px circle at 10% 85%,
+        rgba(215, 25, 32, 0.16),
         transparent 58%
       );
   }
 
-  .premium-card {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 10px 30px -12px rgba(7, 27, 58, 0.08),
-      0 2px 6px -1px rgba(7, 27, 58, 0.04);
+  .blue-band-glow {
+    background: radial-gradient(
+      900px circle at 50% 0%,
+      rgba(8, 123, 238, 0.16),
+      transparent 65%
+    );
+  }
+
+  .blue-card {
+    background: linear-gradient(
+      180deg,
+      rgba(17, 51, 105, 0.92) 0%,
+      rgba(11, 36, 75, 0.98) 100%
+    );
+    border: 1px solid rgba(71, 163, 255, 0.22);
+    box-shadow: 0 18px 40px -16px rgba(2, 10, 24, 0.72),
+      0 1px 0 0 rgba(255, 255, 255, 0.07) inset;
     transition: transform 220ms ease, box-shadow 220ms ease,
       border-color 220ms ease;
   }
 
-  .premium-card:hover {
+  .blue-card:hover {
     transform: translateY(-3px);
-    border-color: rgba(8, 123, 238, 0.45);
-    box-shadow: 0 24px 48px -18px rgba(7, 27, 58, 0.16),
-      0 0 0 1px rgba(8, 123, 238, 0.12);
+    border-color: rgba(8, 123, 238, 0.75);
+    box-shadow: 0 26px 56px -18px rgba(2, 10, 24, 0.88),
+      0 0 28px -8px rgba(8, 123, 238, 0.35);
   }
 
-  .navy-panel {
+  .blue-panel {
     background: linear-gradient(
       180deg,
-      rgba(13, 41, 84, 0.9) 0%,
+      rgba(14, 45, 94, 0.95) 0%,
       rgba(7, 27, 58, 0.98) 100%
     );
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(71, 163, 255, 0.22);
+    box-shadow: 0 20px 44px -18px rgba(2, 10, 24, 0.8);
   }
 }
 
@@ -107,17 +112,17 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f4f6f9;
+  background: #041126;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #94a3b8;
+  background: #1c4687;
   border-radius: 9999px;
-  border: 2px solid #f4f6f9;
+  border: 2px solid #041126;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #071b3a;
+  background: #087bee;
 }
 
 @media (prefers-reduced-motion: reduce) {

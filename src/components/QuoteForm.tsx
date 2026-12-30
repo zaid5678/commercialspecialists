@@ -126,32 +126,35 @@ export function QuoteForm({
   }
 
   const inputClasses =
-    "w-full rounded-lg border border-slate-300 bg-surface px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 transition focus:border-brandBlue focus:bg-white focus:outline-none focus:ring-2 focus:ring-brandBlue/20";
+    "w-full rounded-lg border border-brandBlue/30 bg-navy px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 transition focus:border-brandBlue-light focus:bg-navy-deep focus:outline-none focus:ring-2 focus:ring-brandBlue/35";
 
   if (submitted) {
     return (
-      <div className="rounded-xl border border-brandBlue/30 bg-brandBlue-soft/60 p-6 sm:p-8 text-center">
+      <div className="rounded-xl border border-brandBlue/40 bg-navy p-6 sm:p-8 text-center text-white">
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-brandBlue text-white shadow-blue-glow">
           <CheckCircle2 className="h-8 w-8" />
         </div>
-        <h3 className="font-display text-xl sm:text-2xl font-extrabold text-navy">
+        <h3 className="font-display text-xl sm:text-2xl font-extrabold text-white">
           Request Logged With Our Engineering Desk
         </h3>
-        <p className="mt-2.5 text-sm sm:text-base text-slate-600 max-w-md mx-auto">
-          Thank you, <span className="text-navy font-bold">{name}</span>. Our
+        <p className="mt-2.5 text-sm sm:text-base text-surface-muted max-w-md mx-auto">
+          Thank you, <span className="text-white font-bold">{name}</span>. Our
           commercial extraction team has received your enquiry for{" "}
-          <span className="text-brandBlue font-semibold">{serviceType}</span> in{" "}
-          <span className="text-navy font-semibold">
+          <span className="text-brandBlue-light font-semibold">
+            {serviceType}
+          </span>{" "}
+          in{" "}
+          <span className="text-white font-semibold">
             {postcode.toUpperCase()} ({region})
           </span>
           .
         </p>
 
-        <div className="mt-6 rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm">
-          <p className="text-xs font-mono font-bold uppercase tracking-wider text-brandRed">
+        <div className="mt-6 rounded-xl border border-brandBlue/30 bg-navy-band p-4 text-left">
+          <p className="text-xs font-mono font-bold uppercase tracking-wider text-brandRed-light">
             Need Immediate Breakdown Dispatch?
           </p>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-surface-muted">
             If your kitchen extraction has stopped and trading is affected, call
             our 24/7 dispatch line right now for priority engineer allocation.
           </p>
@@ -170,7 +173,7 @@ export function QuoteForm({
             setSubmitted(false);
             setDetails("");
           }}
-          className="mt-5 text-xs font-semibold text-slate-500 underline underline-offset-4 hover:text-navy"
+          className="mt-5 text-xs font-semibold text-surface-muted underline underline-offset-4 hover:text-white"
         >
           Submit another enquiry
         </button>
@@ -196,16 +199,16 @@ export function QuoteForm({
       </p>
 
       {isEmergency && (
-        <div className="flex items-start gap-3 rounded-xl border border-brandRed/30 bg-brandRed-soft px-4 py-3">
-          <AlertTriangle className="h-5 w-5 shrink-0 text-brandRed mt-0.5" />
-          <div className="text-xs sm:text-sm text-navy leading-relaxed">
-            <span className="font-bold text-brandRed">
+        <div className="flex items-start gap-3 rounded-xl border border-brandRed/50 bg-brandRed/15 px-4 py-3">
+          <AlertTriangle className="h-5 w-5 shrink-0 text-brandRed-light mt-0.5" />
+          <div className="text-xs sm:text-sm text-surface leading-relaxed">
+            <span className="font-bold text-white">
               Active kitchen breakdown?
             </span>{" "}
             For the fastest engineer dispatch, call{" "}
             <a
               href={SITE.phoneHref}
-              className="font-mono font-extrabold text-brandRed underline underline-offset-2 hover:text-brandRed-dark"
+              className="font-mono font-extrabold text-white underline decoration-brandRed decoration-2 underline-offset-2 hover:text-brandBlue-light"
             >
               {SITE.phoneDisplay}
             </a>{" "}
@@ -217,7 +220,7 @@ export function QuoteForm({
       {errorMsg && (
         <div
           role="alert"
-          className="rounded-lg border border-brandRed/40 bg-brandRed-soft px-4 py-3 text-sm font-medium text-brandRed"
+          className="rounded-lg border border-brandRed/50 bg-brandRed/20 px-4 py-3 text-sm font-medium text-white"
         >
           {errorMsg}
         </div>
@@ -229,7 +232,7 @@ export function QuoteForm({
         <div>
           <label
             htmlFor="quote-service"
-            className="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5"
+            className="block text-xs font-bold uppercase tracking-wider text-surface mb-1.5"
           >
             Service Required *
           </label>
@@ -241,7 +244,7 @@ export function QuoteForm({
             className={inputClasses}
           >
             {SERVICE_OPTIONS.map((opt) => (
-              <option key={opt} value={opt}>
+              <option key={opt} value={opt} className="bg-navy text-white">
                 {opt}
               </option>
             ))}
@@ -251,7 +254,7 @@ export function QuoteForm({
         <div>
           <label
             htmlFor="quote-urgency"
-            className="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5"
+            className="block text-xs font-bold uppercase tracking-wider text-surface mb-1.5"
           >
             Response Urgency *
           </label>
@@ -263,7 +266,7 @@ export function QuoteForm({
             className={inputClasses}
           >
             {URGENCY_OPTIONS.map((opt) => (
-              <option key={opt} value={opt}>
+              <option key={opt} value={opt} className="bg-navy text-white">
                 {opt}
               </option>
             ))}
@@ -275,7 +278,7 @@ export function QuoteForm({
         <div>
           <label
             htmlFor="quote-name"
-            className="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5"
+            className="block text-xs font-bold uppercase tracking-wider text-surface mb-1.5"
           >
             Your Name *
           </label>
@@ -294,7 +297,7 @@ export function QuoteForm({
         <div>
           <label
             htmlFor="quote-business"
-            className="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5"
+            className="block text-xs font-bold uppercase tracking-wider text-surface mb-1.5"
           >
             Restaurant / Business Name
           </label>
@@ -314,7 +317,7 @@ export function QuoteForm({
         <div>
           <label
             htmlFor="quote-phone"
-            className="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5"
+            className="block text-xs font-bold uppercase tracking-wider text-surface mb-1.5"
           >
             Direct Phone Number *
           </label>
@@ -333,7 +336,7 @@ export function QuoteForm({
         <div>
           <label
             htmlFor="quote-email"
-            className="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5"
+            className="block text-xs font-bold uppercase tracking-wider text-surface mb-1.5"
           >
             Email Address
           </label>
@@ -353,7 +356,7 @@ export function QuoteForm({
         <div>
           <label
             htmlFor="quote-postcode"
-            className="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5"
+            className="block text-xs font-bold uppercase tracking-wider text-surface mb-1.5"
           >
             Site Postcode *
           </label>
@@ -372,7 +375,7 @@ export function QuoteForm({
         <div>
           <label
             htmlFor="quote-region"
-            className="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5"
+            className="block text-xs font-bold uppercase tracking-wider text-surface mb-1.5"
           >
             Region
           </label>
@@ -384,7 +387,7 @@ export function QuoteForm({
             className={inputClasses}
           >
             {SERVICE_REGIONS.map((r) => (
-              <option key={r.id} value={r.name}>
+              <option key={r.id} value={r.name} className="bg-navy text-white">
                 {r.name}
               </option>
             ))}
@@ -394,7 +397,7 @@ export function QuoteForm({
         <div>
           <label
             htmlFor="quote-venue"
-            className="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5"
+            className="block text-xs font-bold uppercase tracking-wider text-surface mb-1.5"
           >
             Premises Type
           </label>
@@ -406,7 +409,7 @@ export function QuoteForm({
             className={inputClasses}
           >
             {VENUE_OPTIONS.map((v) => (
-              <option key={v} value={v}>
+              <option key={v} value={v} className="bg-navy text-white">
                 {v}
               </option>
             ))}
@@ -417,7 +420,7 @@ export function QuoteForm({
       <div>
         <label
           htmlFor="quote-details"
-          className="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5"
+          className="block text-xs font-bold uppercase tracking-wider text-surface mb-1.5"
         >
           Fault Symptoms / Fan Details
         </label>
@@ -456,12 +459,12 @@ export function QuoteForm({
         )}
       </button>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-500">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-surface-muted">
         <span className="inline-flex items-center gap-1.5 font-medium">
-          <ShieldCheck className="h-3.5 w-3.5 text-brandBlue" />
+          <ShieldCheck className="h-3.5 w-3.5 text-brandBlue-light" />
           No obligation • Transparent commercial pricing
         </span>
-        <span className="font-mono font-bold text-navy">
+        <span className="font-mono font-bold text-white">
           24/7 Desk: {SITE.phoneDisplay}
         </span>
       </div>

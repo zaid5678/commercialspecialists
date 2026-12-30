@@ -121,7 +121,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-white text-navy antialiased flex flex-col">
+      <body className="min-h-screen bg-navy text-surface antialiased flex flex-col">
         <QuoteModalProvider>
           <Header />
           <main className="flex-1">{children}</main>

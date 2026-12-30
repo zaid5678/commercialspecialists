@@ -21,20 +21,20 @@ export function CoreServicesSection() {
   return (
     <section
       id="services"
-      className="relative border-b border-slate-200 bg-surface py-16 sm:py-24"
+      className="relative border-b border-brandBlue/25 bg-navy-band blue-band-glow py-16 sm:py-24"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-brandBlue-soft border border-brandBlue/25 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-brandBlue">
+            <div className="inline-flex items-center gap-2 rounded-full bg-brandBlue/20 border border-brandBlue/45 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-brandBlue-light">
               <Fan className="h-3.5 w-3.5" />
               Specialist Commercial Services
             </div>
-            <h2 className="mt-4 font-display text-3xl sm:text-4xl font-black tracking-tight text-navy">
+            <h2 className="mt-4 font-display text-3xl sm:text-4xl font-black tracking-tight text-white">
               End-to-End Commercial Extractor Fan Engineering
             </h2>
-            <p className="mt-3 text-base text-slate-600 leading-relaxed">
+            <p className="mt-3 text-base text-surface-muted leading-relaxed">
               From urgent midnight motor burnouts and gas interlock lockouts to
               TR19® compliant grease hygiene cleaning and full replacement
               installations — we protect commercial kitchens across England &amp;
@@ -44,9 +44,9 @@ export function CoreServicesSection() {
 
           <a
             href={SITE.phoneHref}
-            className="inline-flex items-center gap-2 self-start lg:self-auto rounded-xl border border-navy/15 bg-white px-4 py-3 font-mono text-xs sm:text-sm font-bold text-navy shadow-sm transition hover:border-brandRed hover:text-brandRed"
+            className="inline-flex items-center gap-2 self-start lg:self-auto rounded-xl border border-brandBlue/40 bg-navy px-4 py-3 font-mono text-xs sm:text-sm font-bold text-white shadow-navy-card transition hover:border-brandRed hover:bg-brandRed"
           >
-            <PhoneCall className="h-4 w-4 text-brandRed" />
+            <PhoneCall className="h-4 w-4 text-brandRed-light" />
             Direct Engineer Desk: {SITE.phoneDisplay}
           </a>
         </div>
@@ -60,19 +60,19 @@ export function CoreServicesSection() {
             return (
               <article
                 key={service.id}
-                className={`group relative flex flex-col overflow-hidden rounded-2xl premium-card ${
-                  isEmergency ? "ring-2 ring-brandRed/25" : ""
+                className={`group relative flex flex-col overflow-hidden rounded-2xl blue-card ${
+                  isEmergency ? "ring-2 ring-brandRed/55" : ""
                 }`}
               >
                 {/* Top Photo Header */}
-                <div className="relative h-52 overflow-hidden bg-navy">
+                <div className="relative h-52 overflow-hidden bg-navy-deep">
                   <img
                     src={service.image}
                     alt={service.imageAlt}
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/25 to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy/30 to-transparent"
                     aria-hidden="true"
                   />
 
@@ -92,7 +92,7 @@ export function CoreServicesSection() {
                         {service.badge}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center rounded-full bg-white/95 backdrop-blur px-3.5 py-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-navy shadow-md">
+                      <span className="inline-flex items-center rounded-full bg-brandBlue px-3.5 py-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-white shadow-md">
                         {service.badge}
                       </span>
                     )}
@@ -100,10 +100,10 @@ export function CoreServicesSection() {
 
                   {/* Bottom Photo Metric */}
                   <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-xs text-white">
-                    <span className="font-mono uppercase tracking-wider text-slate-200">
+                    <span className="font-mono uppercase tracking-wider text-surface-muted">
                       {service.metrics.label}
                     </span>
-                    <span className="rounded bg-white/15 backdrop-blur-sm px-2.5 py-0.5 font-mono font-bold text-white">
+                    <span className="rounded bg-navy/85 border border-brandBlue/35 backdrop-blur-sm px-2.5 py-0.5 font-mono font-bold text-white">
                       {service.metrics.value}
                     </span>
                   </div>
@@ -112,23 +112,25 @@ export function CoreServicesSection() {
                 {/* Card Body */}
                 <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
                   <div>
-                    <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-navy">
+                    <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white">
                       {service.title}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-3 text-sm leading-relaxed text-surface-muted">
                       {service.summary}
                     </p>
 
-                    <ul className="mt-5 space-y-2.5 border-t border-slate-200 pt-5">
+                    <ul className="mt-5 space-y-2.5 border-t border-brandBlue/25 pt-5">
                       {service.bullets.map((bullet) => (
                         <li
                           key={bullet}
-                          className="flex items-start gap-2.5 text-sm font-semibold text-navy"
+                          className="flex items-start gap-2.5 text-sm font-semibold text-surface"
                         >
                           <CheckCircle2
                             className={`mt-0.5 h-4 w-4 shrink-0 ${
-                              isEmergency ? "text-brandRed" : "text-brandBlue"
+                              isEmergency
+                                ? "text-brandRed-light"
+                                : "text-brandBlue-light"
                             }`}
                           />
                           <span>{bullet}</span>
@@ -138,7 +140,7 @@ export function CoreServicesSection() {
                   </div>
 
                   {/* Actions */}
-                  <div className="mt-7 pt-5 border-t border-slate-200 space-y-3">
+                  <div className="mt-7 pt-5 border-t border-brandBlue/25 space-y-3">
                     {service.ctaType === "call" ? (
                       <a
                         href={SITE.phoneHref}
@@ -156,7 +158,7 @@ export function CoreServicesSection() {
                             urgency: service.quoteUrgencyValue,
                           })
                         }
-                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3.5 font-display text-sm font-extrabold text-white transition hover:bg-brandBlue"
+                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-brandBlue px-5 py-3.5 font-display text-sm font-extrabold text-white shadow-blue-glow transition hover:bg-brandBlue-dark"
                       >
                         <span>{service.ctaLabel}</span>
                         <ArrowRight className="h-4 w-4" />
@@ -165,7 +167,7 @@ export function CoreServicesSection() {
 
                     <Link
                       href={service.href}
-                      className="flex items-center justify-center gap-1.5 text-xs font-bold text-brandBlue transition hover:text-navy"
+                      className="flex items-center justify-center gap-1.5 text-xs font-bold text-brandBlue-light transition hover:text-white"
                     >
                       <span>View full service specifications</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -178,17 +180,17 @@ export function CoreServicesSection() {
         </div>
 
         {/* Commercial Fan Manufacturers & Brands Strip */}
-        <div className="mt-14 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-card-soft">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+        <div className="mt-14 rounded-2xl blue-panel p-6 sm:p-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-brandBlue/25 pb-5">
             <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-brandBlue">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-brandBlue-light">
                 Multi-Brand Engineering Expertise
               </p>
-              <h3 className="mt-1 font-display text-lg sm:text-xl font-extrabold text-navy">
+              <h3 className="mt-1 font-display text-lg sm:text-xl font-extrabold text-white">
                 We Repair, Clean &amp; Replace All Major Commercial Fan Makes
               </h3>
             </div>
-            <span className="font-mono text-xs font-semibold text-slate-500">
+            <span className="font-mono text-xs font-semibold text-surface-muted">
               Single-Phase &amp; Three-Phase • Direct &amp; Belt-Drive
             </span>
           </div>
@@ -197,7 +199,7 @@ export function CoreServicesSection() {
             {FAN_MANUFACTURERS.map((brand) => (
               <div
                 key={brand}
-                className="flex items-center justify-center rounded-xl border border-slate-200 bg-surface px-3 py-3 text-center font-display text-xs sm:text-sm font-extrabold tracking-tight text-navy/85 transition hover:border-brandBlue/40 hover:bg-brandBlue-soft/50 hover:text-brandBlue"
+                className="flex items-center justify-center rounded-xl border border-brandBlue/25 bg-navy-band px-3 py-3 text-center font-display text-xs sm:text-sm font-extrabold tracking-tight text-white transition hover:border-brandBlue hover:bg-brandBlue/20"
               >
                 {brand}
               </div>

@@ -64,29 +64,29 @@ export default function AboutPage() {
       />
 
       {/* Key Operational Metrics Strip */}
-      <section className="border-b border-slate-200 bg-white py-10">
+      <section className="border-b border-brandBlue/25 bg-navy-band py-10">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {KEY_METRICS.map((m, idx) => (
               <div
                 key={m.label}
-                className="rounded-2xl border border-slate-200 bg-surface p-5"
+                className="rounded-2xl border border-brandBlue/30 bg-navy p-5 shadow-navy-card"
               >
                 <p
                   className={`font-display text-2xl sm:text-3xl font-black ${
                     idx === 0
-                      ? "text-brandRed"
+                      ? "text-brandRed-light"
                       : idx === 2
-                        ? "text-brandBlue"
-                        : "text-navy"
+                        ? "text-brandBlue-light"
+                        : "text-white"
                   }`}
                 >
                   {m.value}
                 </p>
-                <p className="mt-1 font-display text-sm font-extrabold text-navy">
+                <p className="mt-1 font-display text-sm font-extrabold text-white">
                   {m.label}
                 </p>
-                <p className="mt-0.5 text-xs text-slate-600">{m.subtext}</p>
+                <p className="mt-0.5 text-xs text-surface-muted">{m.subtext}</p>
               </div>
             ))}
           </div>
@@ -94,13 +94,13 @@ export default function AboutPage() {
       </section>
 
       {/* Core Values & 5-Point Engineering Guarantee */}
-      <section className="border-b border-slate-200 bg-surface py-16 sm:py-20">
+      <section className="border-b border-brandBlue/25 bg-navy blueprint-grid py-16 sm:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue-light">
               Why Hospitality Operators Choose Us
             </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-navy">
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-white">
               Dedicated Extraction Specialists — Not General Contractors
             </h2>
           </div>
@@ -111,15 +111,15 @@ export default function AboutPage() {
               return (
                 <div
                   key={val.title}
-                  className="rounded-2xl p-6 sm:p-8 premium-card"
+                  className="rounded-2xl p-6 sm:p-8 blue-card"
                 >
-                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brandBlue-soft border border-brandBlue/25 text-brandBlue">
+                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brandBlue/20 border border-brandBlue/40 text-brandBlue-light">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="font-display text-xl font-extrabold text-navy">
+                  <h3 className="font-display text-xl font-extrabold text-white">
                     {val.title}
                   </h3>
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
+                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-surface-muted">
                     {val.body}
                   </p>
                 </div>
@@ -128,7 +128,7 @@ export default function AboutPage() {
           </div>
 
           {/* 5-Point Guarantee Banner */}
-          <div className="mt-12 rounded-2xl bg-navy p-7 sm:p-10 text-white shadow-card-elevated">
+          <div className="mt-12 rounded-2xl blue-panel p-7 sm:p-10 text-white">
             <div className="grid gap-8 lg:grid-cols-12 items-center">
               <div className="lg:col-span-5 space-y-3">
                 <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-brandBlue-light">
@@ -138,7 +138,7 @@ export default function AboutPage() {
                 <h3 className="font-display text-2xl sm:text-3xl font-black text-white">
                   Our 5-Point Commercial Engineering Guarantee
                 </h3>
-                <p className="text-sm text-slate-300 leading-relaxed">
+                <p className="text-sm text-surface-muted leading-relaxed">
                   Every call-out, TR19® clean, and replacement installation is
                   delivered to clear commercial mechanical and hygiene
                   standards.
@@ -148,7 +148,7 @@ export default function AboutPage() {
                 {FIVE_POINT_GUARANTEE.map((point) => (
                   <div
                     key={point}
-                    className="flex items-start gap-3 rounded-xl border border-white/12 bg-white/[0.05] px-4 py-3 text-sm text-slate-100"
+                    className="flex items-start gap-3 rounded-xl border border-brandBlue/25 bg-navy-band px-4 py-3 text-sm text-surface"
                   >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brandBlue-light" />
                     <span>{point}</span>
@@ -161,16 +161,16 @@ export default function AboutPage() {
       </section>
 
       {/* Detailed Sectors We Serve */}
-      <section className="border-b border-slate-200 bg-white py-16 sm:py-20">
+      <section className="border-b border-brandBlue/25 bg-navy-band py-16 sm:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue-light">
               Industries We Protect
             </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-navy">
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-white">
               From Independent Takeaways to National Hotel Groups
             </h2>
-            <p className="mt-3 text-base text-slate-600">
+            <p className="mt-3 text-base text-surface-muted">
               Our engineers understand the unique extraction load, noise
               constraints, and trading schedules of every commercial catering
               environment across England &amp; Wales.
@@ -181,13 +181,13 @@ export default function AboutPage() {
             {SECTOR_DETAILS.map((sector) => (
               <div
                 key={sector.title}
-                className="rounded-2xl border border-slate-200 bg-surface p-5 transition hover:border-brandBlue/40 hover:bg-white hover:shadow-card-soft"
+                className="rounded-2xl blue-card p-5"
               >
                 <div className="mb-3 h-1.5 w-10 rounded-full bg-brandBlue" />
-                <h3 className="font-display text-base font-extrabold text-navy">
+                <h3 className="font-display text-base font-extrabold text-white">
                   {sector.title}
                 </h3>
-                <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="mt-2 text-xs sm:text-sm text-surface-muted leading-relaxed">
                   {sector.detail}
                 </p>
               </div>

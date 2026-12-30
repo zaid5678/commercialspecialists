@@ -39,18 +39,18 @@ export function CaseStudiesSection() {
   const { openQuoteModal } = useQuoteModal();
 
   return (
-    <section className="border-b border-slate-200 bg-white py-16 sm:py-24">
+    <section className="border-b border-brandBlue/25 bg-navy-band blue-band-glow py-16 sm:py-24">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-brandBlue-soft border border-brandBlue/25 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-brandBlue">
+            <span className="inline-flex items-center gap-2 rounded-full bg-brandBlue/20 border border-brandBlue/45 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-brandBlue-light">
               Proven Field Engineering
             </span>
-            <h2 className="mt-4 font-display text-3xl sm:text-4xl font-black tracking-tight text-navy">
+            <h2 className="mt-4 font-display text-3xl sm:text-4xl font-black tracking-tight text-white">
               Recent Commercial Call-Outs &amp; Case Studies
             </h2>
-            <p className="mt-3 text-base text-slate-600 leading-relaxed">
+            <p className="mt-3 text-base text-surface-muted leading-relaxed">
               Real extraction challenges solved for restaurants, hotels, and
               commercial kitchens across England &amp; Wales — engineered to
               protect trading hours and insurance compliance.
@@ -60,7 +60,7 @@ export function CaseStudiesSection() {
           <button
             type="button"
             onClick={() => openQuoteModal()}
-            className="inline-flex items-center gap-2 self-start lg:self-auto rounded-xl bg-navy px-5 py-3 font-display text-sm font-bold text-white transition hover:bg-brandBlue"
+            className="inline-flex items-center gap-2 self-start lg:self-auto rounded-xl bg-brandBlue px-5 py-3 font-display text-sm font-bold text-white shadow-blue-glow transition hover:bg-brandBlue-dark"
           >
             <span>Discuss Your Kitchen Extraction</span>
             <ArrowRight className="h-4 w-4" />
@@ -74,16 +74,16 @@ export function CaseStudiesSection() {
             return (
               <article
                 key={study.id}
-                className="flex flex-col overflow-hidden rounded-2xl premium-card"
+                className="flex flex-col overflow-hidden rounded-2xl blue-card"
               >
-                <div className="relative h-48 overflow-hidden bg-navy">
+                <div className="relative h-48 overflow-hidden bg-navy-deep">
                   <img
                     src={study.image}
                     alt={study.imageAlt}
                     className="h-full w-full object-cover"
                   />
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/25 to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy/25 to-transparent"
                     aria-hidden="true"
                   />
                   <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-2">
@@ -105,33 +105,33 @@ export function CaseStudiesSection() {
 
                 <div className="flex flex-1 flex-col justify-between p-6 space-y-4">
                   <div>
-                    <h3 className="font-display text-lg font-extrabold text-navy leading-snug">
+                    <h3 className="font-display text-lg font-extrabold text-white leading-snug">
                       {study.title}
                     </h3>
 
                     <div className="mt-4 space-y-3 text-xs sm:text-sm">
                       <div>
-                        <span className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-brandRed">
+                        <span className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-brandRed-light">
                           The Fault
                         </span>
-                        <p className="mt-0.5 text-slate-600 leading-relaxed">
+                        <p className="mt-0.5 text-surface-muted leading-relaxed">
                           {study.challenge}
                         </p>
                       </div>
                       <div>
-                        <span className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-brandBlue">
+                        <span className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-brandBlue-light">
                           Engineering Fix
                         </span>
-                        <p className="mt-0.5 text-slate-600 leading-relaxed">
+                        <p className="mt-0.5 text-surface-muted leading-relaxed">
                           {study.solution}
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="rounded-xl bg-surface border border-slate-200 p-3.5 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-brandBlue mt-0.5" />
-                    <p className="text-xs font-bold text-navy leading-relaxed">
+                  <div className="rounded-xl bg-navy border border-brandBlue/30 p-3.5 flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-brandBlue-light mt-0.5" />
+                    <p className="text-xs font-bold text-white leading-relaxed">
                       {study.result}
                     </p>
                   </div>
@@ -148,15 +148,15 @@ export function CaseStudiesSection() {
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-slate-200 bg-surface p-5"
+                className="rounded-2xl border border-brandBlue/25 bg-navy p-5 shadow-navy-card"
               >
-                <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-white">
-                  <Icon className="h-5 w-5 text-brandBlue-light" />
+                <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brandBlue/20 border border-brandBlue/40 text-brandBlue-light">
+                  <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="font-display text-sm sm:text-base font-extrabold text-navy">
+                <h3 className="font-display text-sm sm:text-base font-extrabold text-white">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="mt-1.5 text-xs sm:text-sm text-surface-muted leading-relaxed">
                   {item.text}
                 </p>
               </div>

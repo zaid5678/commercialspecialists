@@ -72,17 +72,17 @@ export default function CommercialFanRepairPage() {
       {/* Core Repair Capabilities */}
       <section
         id="motors-controllers"
-        className="border-b border-slate-200 bg-surface py-16 sm:py-20"
+        className="border-b border-brandBlue/25 bg-navy-band blue-band-glow py-16 sm:py-20"
       >
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue-light">
               Mechanical &amp; Electrical Engineering
             </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-navy">
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-white">
               Repair First Where Economical — Replace Correctly When Needed
             </h2>
-            <p className="mt-3 text-base text-slate-600">
+            <p className="mt-3 text-base text-surface-muted">
               We never push unnecessary full-unit replacements when a bearing,
               capacitor, or speed controller repair will safely extend your
               extractor fan&apos;s service life. When a replacement is required,
@@ -96,15 +96,15 @@ export default function CommercialFanRepairPage() {
               return (
                 <div
                   key={cap.title}
-                  className="rounded-2xl p-6 sm:p-7 premium-card"
+                  className="rounded-2xl p-6 sm:p-7 blue-card"
                 >
-                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brandBlue-soft border border-brandBlue/25 text-brandBlue">
+                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brandBlue/20 border border-brandBlue/40 text-brandBlue-light">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="font-display text-xl font-extrabold text-navy">
+                  <h3 className="font-display text-xl font-extrabold text-white">
                     {cap.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2.5 text-sm leading-relaxed text-surface-muted">
                     {cap.detail}
                   </p>
                 </div>
@@ -114,47 +114,47 @@ export default function CommercialFanRepairPage() {
         </div>
       </section>
 
-      {/* Repair vs Replacement Transparent Decision Matrix */}
-      <section className="border-b border-slate-200 bg-white py-16 sm:py-20">
+      {/* Repair vs Replacement Decision Matrix */}
+      <section className="border-b border-brandBlue/25 bg-navy blueprint-grid py-16 sm:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue-light">
               Honest Engineering Guidance
             </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-navy">
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-white">
               Repair vs Full Replacement: How We Advise You
             </h2>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-card-soft">
+          <div className="overflow-hidden rounded-2xl border border-brandBlue/35 shadow-navy-elevated">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-navy text-white">
+                  <tr className="bg-navy-deep text-white border-b border-brandBlue/30">
                     <th className="px-6 py-4 font-display text-xs uppercase tracking-wider">
                       Decision Factor
                     </th>
                     <th className="px-6 py-4 font-display text-xs uppercase tracking-wider text-brandBlue-light">
                       Component Repair / Overhaul
                     </th>
-                    <th className="px-6 py-4 font-display text-xs uppercase tracking-wider text-red-300">
+                    <th className="px-6 py-4 font-display text-xs uppercase tracking-wider text-brandRed-light">
                       Full Commercial Replacement
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-sm">
+                <tbody className="divide-y divide-brandBlue/20 text-sm">
                   {REPAIR_VS_REPLACE_MATRIX.map((row, idx) => (
                     <tr
                       key={row.factor}
-                      className={idx % 2 === 0 ? "bg-white" : "bg-surface"}
+                      className={idx % 2 === 0 ? "bg-navy-band" : "bg-navy-card"}
                     >
-                      <td className="px-6 py-4 font-display font-extrabold text-navy whitespace-nowrap">
+                      <td className="px-6 py-4 font-display font-extrabold text-white whitespace-nowrap">
                         {row.factor}
                       </td>
-                      <td className="px-6 py-4 text-slate-700 leading-relaxed">
+                      <td className="px-6 py-4 text-surface leading-relaxed">
                         {row.repair}
                       </td>
-                      <td className="px-6 py-4 text-slate-700 leading-relaxed">
+                      <td className="px-6 py-4 text-surface leading-relaxed">
                         {row.replace}
                       </td>
                     </tr>
@@ -165,15 +165,15 @@ export default function CommercialFanRepairPage() {
           </div>
 
           {/* Supported Brands */}
-          <div className="mt-10 rounded-2xl border border-slate-200 bg-surface p-6">
-            <p className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue mb-4">
+          <div className="mt-10 rounded-2xl blue-panel p-6">
+            <p className="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue-light mb-4">
               Commercial Fan Brands Supported
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
               {FAN_MANUFACTURERS.map((brand) => (
                 <div
                   key={brand}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-center font-display text-xs sm:text-sm font-extrabold text-navy"
+                  className="rounded-xl border border-brandBlue/25 bg-navy-band px-3 py-2.5 text-center font-display text-xs sm:text-sm font-extrabold text-white"
                 >
                   {brand}
                 </div>
@@ -184,25 +184,22 @@ export default function CommercialFanRepairPage() {
       </section>
 
       {/* Supported Systems + FAQs + Quote Form */}
-      <section
-        id="replacements"
-        className="bg-surface py-16 sm:py-20"
-      >
+      <section id="replacements" className="bg-navy-band py-16 sm:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 items-start">
             <div className="lg:col-span-5 space-y-6">
               <div>
-                <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-brandBlue">
+                <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-brandBlue-light">
                   <Fan className="h-4 w-4" />
-                  Equipment &amp; Installations
+                  Extraction Fans &amp; Installations
                 </div>
-                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-black text-navy">
+                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-black text-white">
                   Commercial Fan Systems We Repair &amp; Install
                 </h2>
-                <p className="mt-2 text-sm text-slate-600">
+                <p className="mt-2 text-sm text-surface-muted">
                   From compact takeaway inline extractors to heavy-duty rooftop
                   boxed centrifugal kitchen fans, our engineers work across all
-                  commercial ventilation hardware.
+                  commercial fan systems.
                 </p>
               </div>
 
@@ -210,27 +207,27 @@ export default function CommercialFanRepairPage() {
                 {FAN_TYPES_SUPPORTED.map((type) => (
                   <div
                     key={type}
-                    className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-navy shadow-sm"
+                    className="flex items-center gap-3 rounded-xl border border-brandBlue/25 bg-navy px-4 py-3 text-sm font-semibold text-white"
                   >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-brandBlue" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-brandBlue-light" />
                     <span>{type}</span>
                   </div>
                 ))}
               </div>
 
               <div>
-                <h3 className="font-display text-xl font-black text-navy mb-4">
+                <h3 className="font-display text-xl font-black text-white mb-4">
                   Repair &amp; Replacement FAQs
                 </h3>
                 <FaqAccordion items={REPAIR_FAQS} />
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-card-elevated">
-              <h3 className="font-display text-xl sm:text-2xl font-black text-navy mb-2">
+            <div className="lg:col-span-7 rounded-2xl blue-panel p-6 sm:p-8">
+              <h3 className="font-display text-xl sm:text-2xl font-black text-white mb-2">
                 Request a Fan Repair or Replacement Quote
               </h3>
-              <p className="text-sm text-slate-600 mb-6">
+              <p className="text-sm text-surface-muted mb-6">
                 Share your postcode and fan fault or replacement requirements
                 for a transparent engineering estimate.
               </p>

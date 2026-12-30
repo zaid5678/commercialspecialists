@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Clock,
   Mail,
-  MapPin,
   PhoneCall,
   ShieldCheck,
   Wrench,
@@ -39,7 +38,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-navy text-white pb-24 sm:pb-10">
+    <footer className="relative bg-navy-deep text-white pb-24 sm:pb-10">
       {/* Dual-accent engineering top stripe (Electric Blue + Deep Red) */}
       <div className="flex h-1.5 w-full" aria-hidden="true">
         <div className="w-2/3 bg-brandBlue" />
@@ -54,7 +53,7 @@ export function Footer() {
             return (
               <div
                 key={badge.title}
-                className="flex items-center gap-3.5 rounded-xl border border-white/12 bg-navy-mid/70 px-4 py-3.5"
+                className="flex items-center gap-3.5 rounded-xl border border-brandBlue/25 bg-navy-band px-4 py-3.5"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brandBlue/20 border border-brandBlue/40 text-brandBlue-light">
                   <Icon className="h-5 w-5" />
@@ -63,7 +62,7 @@ export function Footer() {
                   <p className="font-display text-xs sm:text-sm font-bold text-white truncate">
                     {badge.title}
                   </p>
-                  <p className="text-[11px] sm:text-xs text-slate-300 truncate">
+                  <p className="text-[11px] sm:text-xs text-surface-muted truncate">
                     {badge.subtitle}
                   </p>
                 </div>
@@ -73,11 +72,11 @@ export function Footer() {
         </div>
 
         {/* Main Footer Columns */}
-        <div className="grid gap-10 pb-12 border-b border-white/12 md:grid-cols-2 lg:grid-cols-12">
+        <div className="grid gap-10 pb-12 border-b border-brandBlue/20 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <BrandLogo variant="footer" />
-            <p className="text-sm leading-relaxed text-slate-300 max-w-sm">
+            <p className="text-sm leading-relaxed text-surface-muted max-w-sm">
               Specialist UK commercial kitchen extractor fan engineers
               delivering 24-hour emergency breakdown repairs, TR19® compliant
               grease hygiene cleaning, and mechanical replacements across
@@ -100,7 +99,7 @@ export function Footer() {
                 </div>
               </a>
 
-              <div className="space-y-2 pt-1 text-xs text-slate-300">
+              <div className="space-y-2 pt-1 text-xs text-surface-muted">
                 <a
                   href={`mailto:${SITE.email}`}
                   className="flex items-center gap-2.5 transition hover:text-brandBlue-light"
@@ -108,12 +107,6 @@ export function Footer() {
                   <Mail className="h-4 w-4 shrink-0 text-brandBlue-light" />
                   <span>{SITE.email}</span>
                 </a>
-                <div className="flex items-center gap-2.5">
-                  <MapPin className="h-4 w-4 shrink-0 text-brandBlue-light" />
-                  <span>
-                    Mobile Engineering Fleet Covering England &amp; Wales
-                  </span>
-                </div>
                 <div className="flex items-center gap-2.5">
                   <Clock className="h-4 w-4 shrink-0 text-brandBlue-light" />
                   <span>{SITE.hours}</span>
@@ -131,7 +124,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/emergency-repair/"
-                  className="text-slate-300 transition hover:text-brandBlue-light"
+                  className="text-surface-muted transition hover:text-brandBlue-light"
                 >
                   24-Hour Emergency Fan Repair
                 </Link>
@@ -139,7 +132,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/extractor-fan-cleaning/"
-                  className="text-slate-300 transition hover:text-brandBlue-light"
+                  className="text-surface-muted transition hover:text-brandBlue-light"
                 >
                   TR19® Extractor Fan Cleaning
                 </Link>
@@ -147,7 +140,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/commercial-fan-repair/"
-                  className="text-slate-300 transition hover:text-brandBlue-light"
+                  className="text-surface-muted transition hover:text-brandBlue-light"
                 >
                   Commercial Fan Repair &amp; Upgrades
                 </Link>
@@ -155,7 +148,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/commercial-fan-repair/#motors-controllers"
-                  className="text-slate-300 transition hover:text-brandBlue-light"
+                  className="text-surface-muted transition hover:text-brandBlue-light"
                 >
                   Motor, Bearing &amp; Controller Faults
                 </Link>
@@ -163,7 +156,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/commercial-fan-repair/#replacements"
-                  className="text-slate-300 transition hover:text-brandBlue-light"
+                  className="text-surface-muted transition hover:text-brandBlue-light"
                 >
                   Replacement Fan Installations
                 </Link>
@@ -181,7 +174,7 @@ export function Footer() {
                 <li key={region.id}>
                   <Link
                     href={`/service-areas/#${region.id}`}
-                    className="inline-flex items-center gap-1.5 text-slate-300 transition hover:text-brandBlue-light"
+                    className="inline-flex items-center gap-1.5 text-surface-muted transition hover:text-brandBlue-light"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-brandBlue-light" />
                     <span>{region.name}</span>
@@ -201,7 +194,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-slate-300 transition hover:text-brandBlue-light"
+                    className="text-surface-muted transition hover:text-brandBlue-light"
                   >
                     {item.label}
                   </Link>

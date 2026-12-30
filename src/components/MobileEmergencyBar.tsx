@@ -8,7 +8,7 @@ export function MobileEmergencyBar() {
   const { openQuoteModal } = useQuoteModal();
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md p-2.5 shadow-[0_-8px_24px_rgba(7,27,58,0.12)] sm:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-brandBlue/35 bg-navy-deep/95 backdrop-blur-md p-2.5 shadow-[0_-8px_24px_rgba(2,10,24,0.6)] sm:hidden">
       <div className="grid grid-cols-2 gap-2">
         <a
           href={SITE.phoneHref}
@@ -20,9 +20,9 @@ export function MobileEmergencyBar() {
         <button
           type="button"
           onClick={() => openQuoteModal()}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-navy px-3 py-3 font-display text-xs font-bold text-white"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-brandBlue px-3 py-3 font-display text-xs font-bold text-white shadow-blue-glow"
         >
-          <FileText className="h-4 w-4 shrink-0 text-brandBlue-light" />
+          <FileText className="h-4 w-4 shrink-0" />
           <span>Free Quote</span>
         </button>
       </div>
