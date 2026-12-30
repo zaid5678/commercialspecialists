@@ -48,9 +48,9 @@ export function HeroSection() {
 
               {/* Monumental Display Headline */}
               <h1 className="font-display text-3xl sm:text-4xl md:text-5xl xl:text-[54px] font-black tracking-tight text-white leading-[1.07]">
-                Commercial Extractor Fan Repairs &amp; Cleaning{" "}
-                <span className="text-brandBlue-light">
-                  Across England &amp; Wales
+                24/7 Commercial Kitchen Fan Repairs and Cleaning{" "}
+                <span className="text-brandRed-light">
+                  Across England and Wales
                 </span>
               </h1>
 
