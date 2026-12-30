@@ -22,6 +22,9 @@ yarn-error.log*
 # Local env files
 .env*
 
+# Raw unreferenced source images
+/images/
+
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts

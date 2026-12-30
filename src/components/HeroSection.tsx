@@ -1,17 +1,45 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  Camera,
+  ChevronDown,
+  ChevronUp,
   PhoneCall,
   Wrench,
+  X,
+  ZoomIn,
 } from "lucide-react";
 import { BEFORE_AFTER_WORK, SITE } from "@/data/site";
 import { useQuoteModal } from "./QuoteModalContext";
 import { HeroFeatureGrid } from "./HeroFeatureGrid";
 
+interface LightboxState {
+  src: string;
+  alt: string;
+  label: "Before" | "After";
+  title: string;
+  subtitle: string;
+}
+
 export function HeroSection() {
   const { openQuoteModal } = useQuoteModal();
+  const [showAllWork, setShowAllWork] = useState(false);
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightbox(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightbox]);
+
+  const visibleWork = showAllWork
+    ? BEFORE_AFTER_WORK
+    : BEFORE_AFTER_WORK.slice(0, 2);
+  const hiddenCount = BEFORE_AFTER_WORK.length - 2;
 
   return (
     <section className="relative bg-navy-band">
@@ -122,66 +150,109 @@ export function HeroSection() {
                 </div>
 
                 <div className="grid gap-3.5 sm:grid-cols-2">
-                  {BEFORE_AFTER_WORK.map((project) => (
-                    <div
-                      key={project.id}
-                      className="rounded-xl border border-brandBlue/35 bg-navy-band/90 p-3 shadow-navy-card"
-                    >
-                      <div className="grid grid-cols-2 gap-2">
-                        {/* Before Photo Slot */}
-                        <div className="relative overflow-hidden rounded-lg border border-brandRed/40 bg-navy-deep aspect-[4/3]">
-                          {project.beforeImage ? (
+                  {visibleWork.map((project, index) => {
+                    const lazy = index >= 2;
+                    return (
+                      <div
+                        key={project.id}
+                        className="rounded-xl border border-brandBlue/35 bg-navy-band/90 p-3 shadow-navy-card"
+                      >
+                        <div className="grid grid-cols-2 gap-2">
+                          {/* Before Photo */}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setLightbox({
+                                src: project.beforeImage,
+                                alt: project.beforeAlt,
+                                label: "Before",
+                                title: project.title,
+                                subtitle: project.subtitle,
+                              })
+                            }
+                            aria-label={`View larger Before photo: ${project.title}`}
+                            className="group relative overflow-hidden rounded-lg border border-brandRed/40 bg-navy-deep aspect-[4/3] focus:outline-none focus-visible:ring-2 focus-visible:ring-brandRed"
+                          >
                             <img
                               src={project.beforeImage}
                               alt={project.beforeAlt}
-                              className="h-full w-full object-cover"
+                              loading={lazy ? "lazy" : undefined}
+                              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                             />
-                          ) : (
-                            <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 p-2 text-center">
-                              <Camera className="h-5 w-5 text-brandRed-light/80" />
-                              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-surface-muted">
-                                Before Photo
-                              </span>
-                            </div>
-                          )}
-                          <span className="absolute top-1.5 left-1.5 rounded bg-brandRed px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider text-white shadow">
-                            Before
-                          </span>
-                        </div>
+                            <span className="absolute top-1.5 left-1.5 rounded bg-brandRed px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider text-white shadow">
+                              Before
+                            </span>
+                            <span className="absolute bottom-1.5 right-1.5 inline-flex h-6 w-6 items-center justify-center rounded-md bg-navy-deep/80 text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                              <ZoomIn className="h-3.5 w-3.5" />
+                            </span>
+                          </button>
 
-                        {/* After Photo Slot */}
-                        <div className="relative overflow-hidden rounded-lg border border-brandBlue/50 bg-navy-deep aspect-[4/3]">
-                          {project.afterImage ? (
+                          {/* After Photo */}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setLightbox({
+                                src: project.afterImage,
+                                alt: project.afterAlt,
+                                label: "After",
+                                title: project.title,
+                                subtitle: project.subtitle,
+                              })
+                            }
+                            aria-label={`View larger After photo: ${project.title}`}
+                            className="group relative overflow-hidden rounded-lg border border-brandBlue/50 bg-navy-deep aspect-[4/3] focus:outline-none focus-visible:ring-2 focus-visible:ring-brandBlue"
+                          >
                             <img
                               src={project.afterImage}
                               alt={project.afterAlt}
-                              className="h-full w-full object-cover"
+                              loading={lazy ? "lazy" : undefined}
+                              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                             />
-                          ) : (
-                            <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 p-2 text-center">
-                              <Camera className="h-5 w-5 text-brandBlue-light/80" />
-                              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-surface-muted">
-                                After Photo
-                              </span>
-                            </div>
-                          )}
-                          <span className="absolute top-1.5 left-1.5 rounded bg-brandBlue px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider text-white shadow">
-                            After
-                          </span>
+                            <span className="absolute top-1.5 left-1.5 rounded bg-brandBlue px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider text-white shadow">
+                              After
+                            </span>
+                            <span className="absolute bottom-1.5 right-1.5 inline-flex h-6 w-6 items-center justify-center rounded-md bg-navy-deep/80 text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                              <ZoomIn className="h-3.5 w-3.5" />
+                            </span>
+                          </button>
+                        </div>
+
+                        <div className="mt-2.5 flex items-center justify-between gap-2 px-0.5">
+                          <p className="font-display text-xs font-extrabold text-white truncate">
+                            {project.title}
+                          </p>
+                          <p className="text-[10px] font-mono text-brandBlue-light truncate shrink-0">
+                            {project.subtitle}
+                          </p>
                         </div>
                       </div>
-
-                      <div className="mt-2.5 flex items-center justify-between gap-2 px-0.5">
-                        <p className="font-display text-xs font-extrabold text-white truncate">
-                          {project.title}
-                        </p>
-                        <p className="text-[10px] font-mono text-brandBlue-light truncate">
-                          {project.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
+
+                {hiddenCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllWork((prev) => !prev)}
+                    aria-expanded={showAllWork}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brandBlue/45 bg-navy-band/90 px-4 py-3 font-display text-xs sm:text-sm font-bold text-white transition hover:border-brandBlue-light hover:bg-navy-card"
+                  >
+                    {showAllWork ? (
+                      <>
+                        <ChevronUp className="h-4 w-4 text-brandBlue-light" />
+                        <span>Show Fewer</span>
+                      </>
+                    ) : (
+                      <>
+                        <ChevronDown className="h-4 w-4 text-brandBlue-light" />
+                        <span>
+                          Show All {BEFORE_AFTER_WORK.length} Before &amp; After
+                          Projects ({hiddenCount} More)
+                        </span>
+                      </>
+                    )}
+                  </button>
+                )}
               </div>
             </div>
 
@@ -281,6 +352,59 @@ export function HeroSection() {
       <div className="relative z-10 mx-auto -mt-14 max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <HeroFeatureGrid />
       </div>
+
+      {/* Lightbox Modal for Before & After Photos */}
+      {lightbox && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${lightbox.label}: ${lightbox.title}`}
+          onClick={() => setLightbox(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-navy-deep/90 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-brandBlue/40 bg-navy-band shadow-2xl"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-brandBlue/25 px-4 py-3 sm:px-5">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span
+                  className={`shrink-0 rounded px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-white ${
+                    lightbox.label === "Before" ? "bg-brandRed" : "bg-brandBlue"
+                  }`}
+                >
+                  {lightbox.label}
+                </span>
+                <div className="min-w-0">
+                  <p className="font-display text-sm sm:text-base font-extrabold text-white truncate">
+                    {lightbox.title}
+                  </p>
+                  <p className="text-[11px] font-mono text-brandBlue-light truncate">
+                    {lightbox.subtitle}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setLightbox(null)}
+                aria-label="Close photo viewer"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-brandBlue/35 bg-navy text-white transition hover:border-brandRed hover:bg-brandRed"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="bg-navy-deep p-2 sm:p-3">
+              <img
+                src={lightbox.src}
+                alt={lightbox.alt}
+                className="mx-auto max-h-[75vh] w-auto rounded-lg object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

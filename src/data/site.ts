@@ -30,26 +30,144 @@ export interface BeforeAfterItem {
   id: string;
   title: string;
   subtitle: string;
-  beforeImage?: string;
+  beforeImage: string;
   beforeAlt: string;
-  afterImage?: string;
+  afterImage: string;
   afterAlt: string;
 }
 
 export const BEFORE_AFTER_WORK: BeforeAfterItem[] = [
   {
-    id: "fan-degreasing",
-    title: "Commercial Fan Degreasing",
-    subtitle: "TR19® Blade & Housing Clean",
-    beforeAlt: "Commercial extractor fan before TR19 degreasing",
-    afterAlt: "Commercial extractor fan after TR19 degreasing",
+    id: "boxed-centrifugal-housing",
+    title: "Boxed Centrifugal Fan & Housing",
+    subtitle: "TR19® Deep Degreasing",
+    beforeImage: "/images/work/pair-01-before.jpg",
+    beforeAlt:
+      "Heavy grease build-up inside commercial boxed centrifugal extractor fan and housing before cleaning",
+    afterImage: "/images/work/pair-01-after.jpg",
+    afterAlt:
+      "Clean degreased commercial boxed centrifugal extractor fan and metal housing after TR19 cleaning",
   },
   {
-    id: "fan-repair-replacement",
-    title: "Fan Repair & Replacement",
-    subtitle: "Motor, Impeller & Unit Overhaul",
-    beforeAlt: "Commercial extractor fan before repair and replacement",
-    afterAlt: "Commercial extractor fan after repair and replacement",
+    id: "vertical-boxed-centrifugal",
+    title: "Vertical Boxed Centrifugal Fan",
+    subtitle: "Full Casing & Impeller Clean",
+    beforeImage: "/images/work/pair-02-before.jpg",
+    beforeAlt:
+      "Heavily grease-coated vertical boxed centrifugal kitchen fan before deep degreasing",
+    afterImage: "/images/work/pair-02-after.jpg",
+    afterAlt:
+      "Spotless vertical boxed centrifugal kitchen fan and impeller after deep degreasing",
+  },
+  {
+    id: "ducted-axial-degreasing",
+    title: "Heavy-Duty Ducted Axial Fan",
+    subtitle: "TR19® Degreasing",
+    beforeImage: "/images/work/pair-03-before.jpg",
+    beforeAlt:
+      "Grease-laden commercial ducted axial extractor fan before TR19 degreasing",
+    afterImage: "/images/work/pair-03-after.jpg",
+    afterAlt:
+      "Clean commercial ducted axial extractor fan blades and casing after TR19 degreasing",
+  },
+  {
+    id: "rooftop-case-axial-carbon",
+    title: "Rooftop Case Axial Fan",
+    subtitle: "Carbon Build-Up Removal",
+    beforeImage: "/images/work/pair-04-before.jpg",
+    beforeAlt:
+      "Rooftop case axial extractor fan with heavy carbonised grease before cleaning",
+    afterImage: "/images/work/pair-04-after.jpg",
+    afterAlt:
+      "Rooftop case axial extractor fan restored after carbon build-up removal",
+  },
+  {
+    id: "seven-blade-axial-carbon",
+    title: "7-Blade Commercial Axial Fan",
+    subtitle: "Carbon & Grease Removal",
+    beforeImage: "/images/work/pair-05-before.jpg",
+    beforeAlt:
+      "7-blade commercial axial fan encrusted with baked-on grease before cleaning",
+    afterImage: "/images/work/pair-05-after.jpg",
+    afterAlt:
+      "7-blade commercial axial fan gleaming clean after carbon removal",
+  },
+  {
+    id: "boxed-impeller-motor-frame",
+    title: "Boxed Impeller & Motor Frame",
+    subtitle: "TR19® Blade & Scroll Clean",
+    beforeImage: "/images/work/pair-06-before.jpg",
+    beforeAlt:
+      "Boxed commercial fan impeller and motor frame coated in dark grease before cleaning",
+    afterImage: "/images/work/pair-06-after.jpg",
+    afterAlt:
+      "Boxed commercial fan impeller and motor frame fully degreased after cleaning",
+  },
+  {
+    id: "rooftop-six-blade-axial",
+    title: "Rooftop 6-Blade Axial Fan",
+    subtitle: "Rooftop Axial Degreasing",
+    beforeImage: "/images/work/pair-07-before.jpg",
+    beforeAlt:
+      "Rooftop 6-blade axial extractor fan with burnt grease deposits before cleaning",
+    afterImage: "/images/work/pair-07-after.jpg",
+    afterAlt:
+      "Clean rooftop 6-blade axial extractor fan after full degreasing",
+  },
+  {
+    id: "six-blade-carbonised-impeller",
+    title: "6-Blade Carbonised Impeller",
+    subtitle: "Heavy Grease Degrease",
+    beforeImage: "/images/work/pair-08-before.jpg",
+    beforeAlt:
+      "6-blade commercial fan impeller with heavy carbonised grease before degreasing",
+    afterImage: "/images/work/pair-08-after.jpg",
+    afterAlt:
+      "6-blade commercial fan impeller stripped clean of carbonised grease",
+  },
+  {
+    id: "wide-blade-axial-impeller",
+    title: "Wide-Blade Axial Impeller",
+    subtitle: "Impeller & Housing Clean",
+    beforeImage: "/images/work/pair-09-before.jpg",
+    beforeAlt:
+      "Wide-blade axial extractor fan impeller coated in grease before cleaning",
+    afterImage: "/images/work/pair-09-after.jpg",
+    afterAlt:
+      "Wide-blade axial extractor fan impeller clean after degreasing",
+  },
+  {
+    id: "cased-six-blade-kitchen-fan",
+    title: "Cased 6-Blade Kitchen Fan",
+    subtitle: "TR19® Kitchen Extraction",
+    beforeImage: "/images/work/pair-10-before.jpg",
+    beforeAlt:
+      "Cased 6-blade commercial kitchen fan covered in grease film before cleaning",
+    afterImage: "/images/work/pair-10-after.jpg",
+    afterAlt:
+      "Cased 6-blade commercial kitchen fan thoroughly cleaned and bright metal restored",
+  },
+  {
+    id: "commercial-kitchen-duct-fan",
+    title: "Commercial Kitchen Duct Fan",
+    subtitle: "Duct & Blade Degreasing",
+    beforeImage: "/images/work/pair-11-before.jpg",
+    beforeAlt:
+      "Commercial kitchen duct extractor fan coated in oil and grease before cleaning",
+    afterImage: "/images/work/pair-11-after.jpg",
+    afterAlt:
+      "Commercial kitchen duct extractor fan clean and degreased after servicing",
+  },
+  {
+    id: "nine-blade-inline-axial",
+    title: "9-Blade Inline Axial Fan",
+    subtitle: "Inline Fan Degreasing",
+    beforeImage: "/images/work/pair-12-before.jpg",
+    beforeAlt:
+      "9-blade inline axial extraction fan coated in grease before cleaning",
+    afterImage: "/images/work/pair-12-after.jpg",
+    afterAlt:
+      "9-blade inline axial extraction fan cleaned and degreased",
   },
 ];
 
