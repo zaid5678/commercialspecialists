@@ -15,7 +15,7 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { EMERGENCY_FAQS, SITE, VAN_STOCK_SPARES } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "24-Hour Emergency Commercial Extractor Fan Repair",
+  title: "24-Hour Emergency Commercial Kitchen Extractor Fan Repair",
   description:
     "Urgent 24/7 commercial kitchen extractor fan breakdown repair across England & Wales. Motor failure, electrical faults, tripping circuits, excessive noise & gas interlock lockouts. Call 07517758507.",
 };
@@ -83,7 +83,7 @@ export default function EmergencyRepairPage() {
         breadcrumb="24-Hour Emergency Repair"
         badge="24/7 Rapid Emergency Dispatch"
         badgeVariant="red"
-        title="24-Hour Emergency Commercial"
+        title="24-Hour Emergency Commercial Kitchen"
         highlight="Extractor Fan Repair"
         description="Immediate breakdown response across England & Wales when your commercial kitchen canopy or extraction fan stops, trips your electrics, or locks out your gas supply."
         ctaLabel="Request Urgent Callback"

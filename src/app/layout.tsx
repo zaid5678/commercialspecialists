@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s | Commercial Fan Repairs",
   },
   description:
-    "24-Hour Emergency Commercial Extractor Fan Repair, Fault Diagnosis & TR19® Compliant Extraction Cleaning across England & Wales for commercial kitchens, restaurants, hotels & takeaways. Call 07517758507.",
+    "24-Hour Emergency Commercial Kitchen Extractor Fan Repair, Fault Diagnosis & TR19® Compliant Extraction Cleaning across England & Wales for commercial kitchens, restaurants, hotels & takeaways. Call 07517758507.",
   keywords: [
     "commercial fan repairs",
     "commercial extractor fan repair",
@@ -70,7 +70,7 @@ const jsonLd = {
   "@type": "HVACBusiness",
   name: SITE.name,
   description:
-    "24-Hour Emergency Commercial Extractor Fan Repair, Fault Diagnosis, Replacement & TR19® Compliant Extraction Cleaning across England & Wales.",
+    "24-Hour Emergency Commercial Kitchen Extractor Fan Repair, Fault Diagnosis, Replacement & TR19® Compliant Extraction Cleaning across England & Wales.",
   telephone: SITE.phoneInternational,
   email: SITE.email,
   areaServed: [
@@ -101,7 +101,7 @@ const jsonLd = {
     },
   ],
   serviceType: [
-    "24-Hour Emergency Commercial Extractor Fan Repair",
+    "24-Hour Emergency Commercial Kitchen Extractor Fan Repair",
     "TR19 Compliant Commercial Extractor Fan Cleaning",
     "Commercial Fan Motor & Bearing Replacement",
     "Commercial Extraction Speed Controller Repair",
