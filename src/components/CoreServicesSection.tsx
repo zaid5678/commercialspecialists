@@ -69,7 +69,7 @@ export function CoreServicesSection() {
                   <img
                     src={service.image}
                     alt={service.imageAlt}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    className={`h-full w-full object-cover ${service.imagePosition ?? "object-center"} transition duration-500 group-hover:scale-105`}
                   />
                   <div
                     className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy/30 to-transparent"

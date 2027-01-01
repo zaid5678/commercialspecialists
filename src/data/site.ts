@@ -247,6 +247,7 @@ export interface CoreService {
   badgeVariant: "red" | "blue";
   image: string;
   imageAlt: string;
+  imagePosition?: string;
   summary: string;
   bullets: string[];
   ctaLabel: string;
@@ -263,9 +264,10 @@ export const CORE_SERVICES: CoreService[] = [
     title: "24-Hour Emergency Extractor Fan Repair",
     badge: "24/7",
     badgeVariant: "red",
-    image: "/images/hero-engineer.jpg",
+    image: "/images/emergency-fan-repair.jpg",
+    imagePosition: "object-[50%_48%]",
     imageAlt:
-      "Commercial extraction engineer carrying out 24-hour emergency fan fault diagnosis",
+      "Engineer on ladder servicing an external commercial kitchen extraction fan and ductwork",
     summary:
       "Immediate breakdown dispatch when your kitchen extraction fails or trips your gas interlock. Fast fault-finding and same-visit repairs from van-stocked spares.",
     bullets: [

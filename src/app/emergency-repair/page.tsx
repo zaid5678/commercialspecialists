@@ -91,8 +91,8 @@ export default function EmergencyRepairPage() {
           serviceType: "24-Hour Emergency Extractor Fan Repair",
           urgency: "Emergency — Immediate Dispatch Needed",
         }}
-        imageSrc="/images/hero-engineer.jpg"
-        imageAlt="Specialist commercial extraction engineer performing 24-hour emergency fan fault diagnosis"
+        imageSrc="/images/emergency-fan-repair.jpg"
+        imageAlt="Engineer on ladder servicing an external commercial kitchen extraction fan and ductwork"
       />
 
       {/* Emergency Fault Matrix */}
