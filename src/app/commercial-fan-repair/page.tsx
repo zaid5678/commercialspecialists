@@ -64,8 +64,8 @@ export default function CommercialFanRepairPage() {
           serviceType: "Commercial Fan Repair & Replacement",
           urgency: "Urgent — Within 24–48 Hours",
         }}
-        imageSrc="/images/motor-repair.jpg"
-        imageAlt="Specialist technician testing commercial kitchen extractor fan motor terminals and speed controller"
+        imageSrc="/images/fan-repair-replacement.jpg"
+        imageAlt="Old grease-encrusted commercial extractor fan alongside a brand-new replacement axial fan unit"
       />
 
       {/* Core Repair Capabilities */}

@@ -313,9 +313,10 @@ export const CORE_SERVICES: CoreService[] = [
     title: "Commercial Fan Repair & Replacements",
     badge: "Diagnosis & Upgrades",
     badgeVariant: "blue",
-    image: "/images/motor-repair.jpg",
+    image: "/images/fan-repair-replacement.jpg",
+    imagePosition: "object-center",
     imageAlt:
-      "Commercial extraction engineer testing a three-phase fan motor and speed controller for repair and replacement",
+      "Old grease-encrusted commercial extractor fan alongside a brand-new replacement axial fan unit",
     summary:
       "Precision mechanical overhauls, bearing and speed-controller repairs, and accurately sized like-for-like or upgraded commercial fan installations.",
     bullets: [
