@@ -356,6 +356,7 @@ export interface CaseStudy {
   result: string;
   image: string;
   imageAlt: string;
+  imagePosition?: string;
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -407,9 +408,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Decommissioned the failed assembly, engineered and fitted a double-skinned acoustic boxed centrifugal fan on neoprene anti-vibration mounts with a new IP65 rotary isolator and variable speed controller.",
     result:
       "Quiet, high-static-pressure extraction compliant with local environmental noise limits.",
-    image: "/images/motor-repair.jpg",
+    image: "/images/boxed-fan-replacement.jpg",
+    imagePosition: "object-[50%_38%]",
     imageAlt:
-      "Commercial extractor fan motor, bearing assembly and speed controller upgrade",
+      "Engineer installing a brand-new commercial boxed centrifugal extractor fan unit and ductwork",
   },
 ];
 

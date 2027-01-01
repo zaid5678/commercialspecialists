@@ -80,7 +80,7 @@ export function CaseStudiesSection() {
                   <img
                     src={study.image}
                     alt={study.imageAlt}
-                    className="h-full w-full object-cover"
+                    className={`h-full w-full object-cover ${study.imagePosition ?? "object-center"}`}
                   />
                   <div
                     className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy/25 to-transparent"
