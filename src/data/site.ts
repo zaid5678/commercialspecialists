@@ -289,9 +289,10 @@ export const CORE_SERVICES: CoreService[] = [
     title: "Commercial Extractor Fan Cleaning",
     badge: "Grease Hygiene & TR19®",
     badgeVariant: "blue",
-    image: "/images/tr19-cleaning.jpg",
+    image: "/images/extractor-fan-cleaning.jpg",
+    imagePosition: "object-[50%_45%]",
     imageAlt:
-      "Spotless freshly degreased stainless steel commercial extractor fan impeller inspected to TR19 standards",
+      "Freshly degreased spotless 6-blade commercial axial extractor fan after TR19 cleaning",
     summary:
       "Deep mechanical and chemical degreasing of fan impellers, scrolls, and housings to eliminate fire hazards, restore suction, and satisfy commercial insurers.",
     bullets: [

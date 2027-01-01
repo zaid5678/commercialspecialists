@@ -141,8 +141,8 @@ export default function ExtractorFanCleaningPage() {
           serviceType: "Commercial Extractor Fan Cleaning (TR19®)",
           urgency: "Planned — Schedule Within 7 Days",
         }}
-        imageSrc="/images/tr19-cleaning.jpg"
-        imageAlt="Spotless stainless steel commercial kitchen centrifugal extractor fan impeller inspected after TR19 degreasing"
+        imageSrc="/images/extractor-fan-cleaning.jpg"
+        imageAlt="Freshly degreased spotless 6-blade commercial axial extractor fan after TR19 cleaning"
       />
 
       {/* Risk Strip */}
