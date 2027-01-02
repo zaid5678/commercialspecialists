@@ -16,6 +16,8 @@ interface PageHeroProps {
   quotePrefill?: QuotePrefill;
   imageSrc?: string;
   imageAlt?: string;
+  videoSrc?: string;
+  videoPoster?: string;
 }
 
 export function PageHero({
@@ -29,8 +31,11 @@ export function PageHero({
   quotePrefill,
   imageSrc,
   imageAlt,
+  videoSrc,
+  videoPoster,
 }: PageHeroProps) {
   const { openQuoteModal } = useQuoteModal();
+  const hasMedia = Boolean(videoSrc || imageSrc);
 
   return (
     <section className="relative overflow-hidden border-b border-brandBlue/25 bg-navy blueprint-grid py-12 sm:py-16 lg:py-20 text-white">
@@ -53,12 +58,12 @@ export function PageHero({
 
         <div
           className={
-            imageSrc
+            hasMedia
               ? "grid items-center gap-10 lg:grid-cols-12"
               : "max-w-4xl space-y-6"
           }
         >
-          <div className={imageSrc ? "lg:col-span-7 space-y-5" : "space-y-5"}>
+          <div className={hasMedia ? "lg:col-span-7 space-y-5" : "space-y-5"}>
             <div
               className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono text-[11px] font-extrabold uppercase tracking-widest ${
                 badgeVariant === "red"
@@ -101,17 +106,34 @@ export function PageHero({
             </div>
           </div>
 
-          {imageSrc && (
+          {hasMedia && (
             <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-2xl border border-brandBlue/35 bg-navy-card p-2.5 shadow-navy-elevated">
-                <div className="aspect-[16/10] overflow-hidden rounded-xl">
-                  <img
-                    src={imageSrc}
-                    alt={imageAlt || title}
-                    className="h-full w-full object-cover"
-                  />
+              {videoSrc ? (
+                <div className="relative mx-auto max-w-[340px] lg:ml-auto lg:mr-0 rounded-2xl border border-brandBlue/35 bg-navy-card p-2.5 shadow-navy-elevated">
+                  <div className="aspect-[9/16] overflow-hidden rounded-xl bg-navy-deep">
+                    <video
+                      src={videoSrc}
+                      poster={videoPoster}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      className="h-full w-full object-contain"
+                    >
+                      Your browser does not support embedded videos.
+                    </video>
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="relative overflow-hidden rounded-2xl border border-brandBlue/35 bg-navy-card p-2.5 shadow-navy-elevated">
+                  <div className="aspect-[16/10] overflow-hidden rounded-xl">
+                    <img
+                      src={imageSrc}
+                      alt={imageAlt || title}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

@@ -64,8 +64,8 @@ export default function CommercialFanRepairPage() {
           serviceType: "Commercial Fan Repair & Replacement",
           urgency: "Urgent — Within 24–48 Hours",
         }}
-        imageSrc="/images/fan-repair-replacement.jpg"
-        imageAlt="Old grease-encrusted commercial extractor fan alongside a brand-new replacement axial fan unit"
+        videoSrc="/videos/commercial-fan-repair.mp4"
+        videoPoster="/videos/commercial-fan-repair-poster.jpg"
       />
 
       {/* Core Repair Capabilities */}
